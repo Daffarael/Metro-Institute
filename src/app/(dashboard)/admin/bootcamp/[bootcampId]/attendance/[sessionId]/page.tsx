@@ -233,7 +233,7 @@ export default function SessionAttendancePage() {
 
   if (isLoading) {
     return (
-      <div style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 40 }}>
+      <div style={{ paddingBottom: 40 }}>
         <AdminPageHeader
           title="Memuat Rekap Presensi..."
           breadcrumbs={[
@@ -249,7 +249,7 @@ export default function SessionAttendancePage() {
 
   if (isError || !data) {
     return (
-      <div style={{ maxWidth: 1200, margin: '0 auto', padding: '40px 16px', textAlign: 'center' }}>
+      <div style={{ padding: '40px 16px', textAlign: 'center' }}>
         <AlertCircle size={44} color="var(--color-error)" style={{ margin: '0 auto 16px' }} />
         <h2 style={{ fontSize: '18px', fontWeight: 700, marginBottom: 8 }}>Gagal Memuat Data Presensi</h2>
         <p style={{ color: 'var(--color-text-secondary)', marginBottom: 20 }}>
@@ -278,7 +278,7 @@ export default function SessionAttendancePage() {
   const { session, summary } = data
 
   return (
-    <div style={{ maxWidth: 1200, margin: '0 auto', paddingBottom: 48 }}>
+    <div style={{ paddingBottom: 48 }}>
       {/* ── Top Header ───────────────────────────────────────── */}
       <AdminPageHeader
         title={`Rekap Presensi: ${session.title}`}
