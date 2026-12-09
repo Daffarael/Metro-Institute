@@ -655,14 +655,14 @@ export default function BootcampLearningPlayerPage() {
                   <div style={{
                     padding: '14px 18px',
                     borderRadius: 12,
-                    background: '#f0fdf4',
-                    border: '1.5px solid #bbf7d0',
+                    background: '#018556',
+                    border: '1.5px solid #018556',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 10,
                   }}>
-                    <CheckCircle2 size={16} color="#018556" />
-                    <span style={{ fontSize: '13px', fontWeight: 600, color: '#018556' }}>
+                    <CheckCircle2 size={17} color="#ffffff" />
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
                       {currentSession.attendance.status === 'EXCUSED' ? 'Izin kehadiran telah disetujui.' : 'Kehadiran sesi live ini telah terverifikasi.'}
                     </span>
                   </div>
@@ -1098,22 +1098,24 @@ export default function BootcampLearningPlayerPage() {
 
                       {/* Status / Tombol Selesai Terbuka Sesuai Syarat */}
                       {isSessionCompleted ? (
-                        <div
-                          style={{
-                            display: 'inline-flex',
-                            alignItems: 'center',
-                            gap: 6,
-                            padding: '9px 18px',
-                            borderRadius: 10,
-                            background: '#018556',
-                            color: '#ffffff',
-                            border: 'none',
-                            fontWeight: 700,
-                            fontSize: '13px'
-                          }}
-                        >
-                          {currentSession.type === 'LIVE' ? 'Hadir Terverifikasi' : 'Selesai'}
-                        </div>
+                        currentSession.type === 'LIVE' ? null : (
+                          <div
+                            style={{
+                              display: 'inline-flex',
+                              alignItems: 'center',
+                              gap: 6,
+                              padding: '9px 18px',
+                              borderRadius: 10,
+                              background: '#018556',
+                              color: '#ffffff',
+                              border: 'none',
+                              fontWeight: 700,
+                              fontSize: '13px'
+                            }}
+                          >
+                            Selesai
+                          </div>
+                        )
                       ) : currentSession.type === 'LIVE' ? (
                         <button
                           type="button"
