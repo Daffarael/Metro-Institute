@@ -1180,9 +1180,9 @@ export default function MenteeWebinarDetailPage() {
 
                     borderRadius: 14,
 
-                    background: '#f0fdf4',
+                    background: '#FAE653',
 
-                    border: '1.5px solid #bbf7d0',
+                    border: '1.5px solid #e5cf35',
 
                     display: 'flex',
 
@@ -1204,13 +1204,13 @@ export default function MenteeWebinarDetailPage() {
 
                         padding: '4px 12px', borderRadius: 20,
 
-                        background: '#018556', color: '#ffffff',
+                        background: '#0f172a', color: '#ffffff',
 
                         fontSize: '12.5px', fontWeight: 700
 
                       }}>
 
-                        <CheckCircle2 size={15} color="#ffffff" /> Hadir Terverifikasi
+                        <CheckCircle2 size={15} color="#FAE653" /> Hadir Terverifikasi
 
                       </span>
 

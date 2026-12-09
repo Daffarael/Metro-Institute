@@ -534,24 +534,7 @@ export default function CourseLearningPlayerPage() {
                   )}
 
                   {/* Status / Tombol Selesai Terbuka Sesuai Syarat */}
-                  {(currentSession.isCompleted || isCompleted) ? (
-                    <div
-                      style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: 6,
-                        padding: '9px 18px',
-                        borderRadius: 10,
-                        background: '#018556',
-                        color: '#ffffff',
-                        border: 'none',
-                        fontWeight: 700,
-                        fontSize: '13px'
-                      }}
-                    >
-                      Selesai
-                    </div>
-                  ) : currentSession.type === 'VIDEO' ? (
+                  {(currentSession.isCompleted || isCompleted) ? null : currentSession.type === 'VIDEO' ? (
                     playedRatio >= 0.9 ? (
                       <motion.button
                         whileHover={{ scale: 1.02 }}

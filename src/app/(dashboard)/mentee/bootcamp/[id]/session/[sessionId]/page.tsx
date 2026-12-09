@@ -1097,26 +1097,7 @@ export default function BootcampLearningPlayerPage() {
                       )}
 
                       {/* Status / Tombol Selesai Terbuka Sesuai Syarat */}
-                      {isSessionCompleted ? (
-                        currentSession.type === 'LIVE' ? null : (
-                          <div
-                            style={{
-                              display: 'inline-flex',
-                              alignItems: 'center',
-                              gap: 6,
-                              padding: '9px 18px',
-                              borderRadius: 10,
-                              background: '#018556',
-                              color: '#ffffff',
-                              border: 'none',
-                              fontWeight: 700,
-                              fontSize: '13px'
-                            }}
-                          >
-                            Selesai
-                          </div>
-                        )
-                      ) : currentSession.type === 'LIVE' ? (
+                      {isSessionCompleted ? null : currentSession.type === 'LIVE' ? (
                         <button
                           type="button"
                           disabled

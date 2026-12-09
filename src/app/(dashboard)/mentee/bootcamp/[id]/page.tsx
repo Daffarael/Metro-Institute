@@ -341,18 +341,18 @@ export default function BootcampDetailPage() {
                         marginTop: 10,
                         padding: '10px 12px',
                         borderRadius: 8,
-                        background: attendanceData.allSessionsAttended ? '#f0fdf4' : '#f8fafc',
-                        border: attendanceData.allSessionsAttended ? '1px solid #bbf7d0' : '1px solid #e2e8f0',
+                        background: attendanceData.allSessionsAttended ? '#FAE653' : '#f8fafc',
+                        border: attendanceData.allSessionsAttended ? '1.5px solid #e5cf35' : '1px solid #e2e8f0',
                       }}>
-                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', fontWeight: 700, color: attendanceData.allSessionsAttended ? '#166534' : '#475569', marginBottom: 4 }}>
+                        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontSize: '12px', fontWeight: 700, color: attendanceData.allSessionsAttended ? '#0f172a' : '#475569', marginBottom: 4 }}>
                           <span style={{ display: 'flex', alignItems: 'center', gap: 5 }}>
-                            {attendanceData.allSessionsAttended ? <Award size={14} color="#22c55e" /> : <Lock size={14} color="#64748b" />}
+                            {attendanceData.allSessionsAttended ? <Award size={14} color="#0f172a" /> : <Lock size={14} color="#64748b" />}
                             Presensi Sertifikat
                           </span>
                           <span>{attendanceData.attendedCount} / {attendanceData.totalSessions} Sesi</span>
                         </div>
-                        <div style={{ width: '100%', height: 4, background: '#e2e8f0', borderRadius: 2, overflow: 'hidden' }}>
-                          <div style={{ width: `${Math.round(((attendanceData.attendedCount || 0) / (attendanceData.totalSessions || 1)) * 100)}%`, height: '100%', background: attendanceData.allSessionsAttended ? '#22c55e' : 'var(--color-primary)', borderRadius: 2 }} />
+                        <div style={{ width: '100%', height: 4, background: attendanceData.allSessionsAttended ? 'rgba(15,23,42,0.15)' : '#e2e8f0', borderRadius: 2, overflow: 'hidden' }}>
+                          <div style={{ width: `${Math.round(((attendanceData.attendedCount || 0) / (attendanceData.totalSessions || 1)) * 100)}%`, height: '100%', background: attendanceData.allSessionsAttended ? '#018556' : 'var(--color-primary)', borderRadius: 2 }} />
                         </div>
                       </div>
                     )}
