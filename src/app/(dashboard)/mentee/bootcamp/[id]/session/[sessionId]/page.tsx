@@ -1764,6 +1764,13 @@ export default function BootcampLearningPlayerPage() {
           </div>
         </div>
       </div>
+
+      <LiveJoinConfirmModal
+        isOpen={showJoinLiveModal}
+        onClose={() => setShowJoinLiveModal(false)}
+        meetingUrl={currentSession?.liveUrl}
+        sessionTitle={currentSession?.title}
+      />
     </div>
   )
 }
@@ -2389,13 +2396,6 @@ function InteractiveQuiz({
           )}
         </div>
       </div>
-
-      <LiveJoinConfirmModal
-        isOpen={showJoinLiveModal}
-        onClose={() => setShowJoinLiveModal(false)}
-        meetingUrl={currentSession?.liveUrl}
-        sessionTitle={currentSession?.title}
-      />
     </div>
   )
 }
