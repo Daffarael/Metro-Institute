@@ -437,9 +437,9 @@ export default function BootcampLearningPlayerPage() {
           {(currentSession.isCompleted || isCompleted) && (
             <div style={{
               display: 'flex', alignItems: 'center', gap: 6,
-              padding: '6px 14px', background: '#018556',
-              border: 'none',
-              color: '#ffffff', borderRadius: 20, fontSize: '12px', fontWeight: 700
+              padding: '6px 14px', background: '#FAE653',
+              border: '1.5px solid #e5cf35',
+              color: '#0f172a', borderRadius: 20, fontSize: '12px', fontWeight: 700
             }}>
               Selesai
             </div>
@@ -1011,16 +1011,16 @@ export default function BootcampLearningPlayerPage() {
                             style={{
                               padding: '9px 16px',
                               borderRadius: 10,
-                              background: '#f8fafc',
-                              border: '1px solid #e2e8f0',
-                              color: '#475569',
+                              background: '#ffffff',
+                              border: '1px solid #cbd5e1',
+                              color: '#0f172a',
                               fontSize: '13px',
                               fontWeight: 600,
                               display: 'inline-flex',
                               alignItems: 'center',
                               gap: 6,
                               cursor: 'pointer',
-                              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
+                              boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
                               transition: 'border-color 0.15s ease'
                             }}
                           >
@@ -1041,16 +1041,16 @@ export default function BootcampLearningPlayerPage() {
                               style={{
                                 padding: '9px 16px',
                                 borderRadius: 10,
-                                background: '#f8fafc',
-                                border: '1px solid #e2e8f0',
-                                color: '#475569',
+                                background: 'var(--color-primary)',
+                                border: '1px solid var(--color-primary)',
+                                color: '#ffffff',
                                 fontSize: '13px',
                                 fontWeight: 600,
                                 display: 'inline-flex',
                                 alignItems: 'center',
                                 gap: 6,
                                 cursor: 'pointer',
-                                boxShadow: '0 1px 2px rgba(0, 0, 0, 0.04)',
+                                boxShadow: '0 1px 2px rgba(0, 0, 0, 0.08)',
                                 transition: 'border-color 0.15s ease'
                               }}
                             >
@@ -1183,14 +1183,14 @@ export default function BootcampLearningPlayerPage() {
                               gap: 6,
                               padding: '9px 18px',
                               borderRadius: 10,
-                              background: '#018556',
-                              color: '#ffffff',
-                              border: 'none',
+                              background: '#FAE653',
+                              color: '#0f172a',
+                              border: '1.5px solid #e5cf35',
                               fontWeight: 700,
                               fontSize: '13px'
                             }}
                           >
-                            <CheckCircle2 size={16} color="#ffffff" /> Selesai
+                            <CheckCircle2 size={16} color="#0f172a" /> Selesai
                           </div>
                         ) : (
                           <motion.button
@@ -1376,14 +1376,14 @@ export default function BootcampLearningPlayerPage() {
                               gap: 8,
                               padding: '10px 22px',
                               borderRadius: 'var(--radius-md)',
-                              background: '#018556',
-                              color: '#ffffff',
-                              border: 'none',
+                              background: '#FAE653',
+                              color: '#0f172a',
+                              border: '1.5px solid #e5cf35',
                               fontWeight: 700,
                               fontSize: '13.5px',
                             }}
                           >
-                            <CheckCircle2 size={16} color="#ffffff" /> Selesai
+                            <CheckCircle2 size={16} color="#0f172a" /> Selesai
                           </div>
                         ) : (
                           <motion.button
