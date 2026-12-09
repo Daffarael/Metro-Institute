@@ -670,21 +670,16 @@ export default function BootcampLearningPlayerPage() {
                   <div style={{
                     padding: '14px 18px',
                     borderRadius: 12,
-                    background: '#fef2f2',
-                    border: '1.5px solid #fecaca',
+                    background: '#dc2626',
+                    border: '1.5px solid #dc2626',
                     display: 'flex',
                     alignItems: 'center',
-                    gap: 12,
+                    gap: 10,
                   }}>
-                    <AlertCircle size={18} color="#dc2626" style={{ flexShrink: 0 }} />
-                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <span style={{ fontSize: '13px', fontWeight: 700, color: '#991b1b' }}>
-                        Sesi Live Sudah Terlewat — Tidak Hadir
-                      </span>
-                      <span style={{ fontSize: '12.5px', color: '#b91c1c', lineHeight: 1.4 }}>
-                        Jadwal sesi live ini telah berakhir dan Anda tidak tercatat hadir di Google Meet (tidak dihitung hadir pada presensi).
-                      </span>
-                    </div>
+                    <AlertCircle size={17} color="#ffffff" />
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
+                      Sesi live telah terlewat — Anda tercatat tidak hadir.
+                    </span>
                   </div>
                 ) : (
                   <div style={{
