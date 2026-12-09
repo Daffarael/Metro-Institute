@@ -33,7 +33,7 @@ const scheduleSchema = z.object({
   title:               z.string().min(3, 'Minimal 3 karakter'),
   scheduledAt:         z.string().min(1, 'Wajib diisi'),
   durationMin:         z.number().min(5).max(480),
-  attendanceWindowMin: z.number().min(5).max(120),
+  attendanceWindowMin: z.number().min(5).max(120).optional(),
   meetingUrl:          z.string().url('Format URL tidak valid').min(1, 'Wajib diisi'),
 })
 type ScheduleForm = z.infer<typeof scheduleSchema>
@@ -106,12 +106,6 @@ function ScheduleModal({ bootcampId, schedule, onClose }: {
             <label style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--color-text-secondary)', display: 'block', marginBottom: 6 }}>Link Meeting (Google Meet / Zoom) <span style={{ color: 'var(--color-error)' }}>*</span></label>
             <input {...register('meetingUrl')} style={inputStyle} placeholder="https://meet.google.com/xxx-xxxx-xxx" />
             {errors.meetingUrl && <p style={{ color: 'var(--color-error)', fontSize: 'var(--text-xs)', marginTop: 3 }}>{errors.meetingUrl.message}</p>}
-          </div>
-
-          <div>
-            <label style={{ fontSize: 'var(--text-xs)', fontWeight: 600, color: 'var(--color-text-secondary)', display: 'block', marginBottom: 6 }}>Window Absensi (menit) (Default: 30)</label>
-            <input type="number" {...register('attendanceWindowMin', { valueAsNumber: true })} style={inputStyle} min={5} max={120} />
-            <p style={{ fontSize: '11px', color: 'var(--color-text-tertiary)', marginTop: 4 }}>Mentee bisa absen dalam X menit pertama sesi.</p>
           </div>
           <div style={{ display: 'flex', gap: 'var(--space-3)', justifyContent: 'flex-end', paddingTop: 'var(--space-2)' }}>
             <button type="button" onClick={onClose} style={{ padding: '9px 20px', borderRadius: 'var(--radius-md)', border: '1px solid var(--color-border)', background: 'transparent', fontSize: 'var(--text-sm)', fontWeight: 500, cursor: 'pointer' }}>Batal</button>
