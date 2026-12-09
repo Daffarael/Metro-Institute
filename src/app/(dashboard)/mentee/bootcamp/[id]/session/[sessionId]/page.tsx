@@ -678,7 +678,7 @@ export default function BootcampLearningPlayerPage() {
                   }}>
                     <AlertCircle size={17} color="#ffffff" />
                     <span style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
-                      Sesi live telah terlewat — Anda tercatat tidak hadir.
+                      Sesi live telah terlewat. Anda tercatat tidak hadir.
                     </span>
                   </div>
                 ) : (
