@@ -613,11 +613,9 @@ export default function BootcampLearningPlayerPage() {
                       Sesi live telah berakhir
                     </div>
                   ) : currentSession.liveUrl ? (
-                    <motion.button
+                    <button
                       type="button"
                       onClick={() => setShowJoinLiveModal(true)}
-                      whileHover={{ scale: 1.02 }}
-                      whileTap={{ scale: 0.98 }}
                       style={{
                         display: 'inline-flex',
                         alignItems: 'center',
@@ -630,11 +628,13 @@ export default function BootcampLearningPlayerPage() {
                         fontWeight: 600,
                         fontSize: '13px',
                         boxShadow: '0 1px 2px rgba(0, 0, 0, 0.05)',
-                        cursor: 'pointer'
+                        cursor: 'pointer',
+                        position: 'relative',
+                        zIndex: 2,
                       }}
                     >
                       <Video size={15} /> Masuk Ruang Sesi Live <ExternalLink size={13} />
-                    </motion.button>
+                    </button>
                   ) : (
                     <div style={{
                       padding: '6px 14px',

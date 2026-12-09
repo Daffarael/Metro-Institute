@@ -1,6 +1,7 @@
 'use client'
 
 import { useState, useEffect } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, AnimatePresence } from 'motion/react'
 import { X } from 'lucide-react'
 import { useAuthStore } from '@/stores/auth.store'
@@ -23,6 +24,11 @@ export default function LiveJoinConfirmModal({
   const [countdown, setCountdown] = useState(3)
   const [fallbackEmail, setFallbackEmail] = useState<string>('')
   const [fallbackName, setFallbackName] = useState<string>('')
+  const [mounted, setMounted] = useState(false)
+
+  useEffect(() => {
+    setMounted(true)
+  }, [])
 
   useEffect(() => {
     if (!isOpen) return
@@ -78,10 +84,15 @@ export default function LiveJoinConfirmModal({
     onClose()
   }
 
-  return (
+  if (!mounted) return null
+
+  return createPortal(
     <AnimatePresence>
       {isOpen && (
-        <div
+        <motion.div
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
           onClick={onClose}
           style={{
             position: 'fixed',
@@ -90,7 +101,7 @@ export default function LiveJoinConfirmModal({
             display: 'flex',
             alignItems: 'center',
             justifyContent: 'center',
-            zIndex: 1000,
+            zIndex: 9999,
             padding: 16,
             backdropFilter: 'blur(3px)',
           }}
@@ -221,8 +232,9 @@ export default function LiveJoinConfirmModal({
               </button>
             </div>
           </motion.div>
-        </div>
+        </motion.div>
       )}
-    </AnimatePresence>
+    </AnimatePresence>,
+    document.body
   )
 }
