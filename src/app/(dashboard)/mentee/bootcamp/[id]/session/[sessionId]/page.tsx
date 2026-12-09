@@ -11,7 +11,7 @@ import {
   ChevronLeft, ChevronRight, CheckCircle2, PlayCircle, FileText,
   MessageSquare, BookOpen, StickyNote, ChevronDown, Loader2,
   Send, Plus, Clock, Zap, Upload, Download, Award, HelpCircle, FileEdit, RotateCcw,
-  Video, ExternalLink, Calendar, Lock
+  Video, ExternalLink, Calendar, Lock, AlertCircle
 } from 'lucide-react'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
@@ -666,6 +666,26 @@ export default function BootcampLearningPlayerPage() {
                       {currentSession.attendance.status === 'EXCUSED' ? 'Izin kehadiran telah disetujui.' : 'Kehadiran sesi live ini telah terverifikasi.'}
                     </span>
                   </div>
+                ) : (currentSession.isLiveEnded || currentSession.attendance?.status === 'ABSENT') ? (
+                  <div style={{
+                    padding: '14px 18px',
+                    borderRadius: 12,
+                    background: '#fef2f2',
+                    border: '1.5px solid #fecaca',
+                    display: 'flex',
+                    alignItems: 'center',
+                    gap: 12,
+                  }}>
+                    <AlertCircle size={18} color="#dc2626" style={{ flexShrink: 0 }} />
+                    <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
+                      <span style={{ fontSize: '13px', fontWeight: 700, color: '#991b1b' }}>
+                        Sesi Live Sudah Terlewat — Tidak Hadir
+                      </span>
+                      <span style={{ fontSize: '12.5px', color: '#b91c1c', lineHeight: 1.4 }}>
+                        Jadwal sesi live ini telah berakhir dan Anda tidak tercatat hadir di Google Meet (tidak dihitung hadir pada presensi).
+                      </span>
+                    </div>
+                  </div>
                 ) : (
                   <div style={{
                     padding: '12px 16px',
@@ -1030,7 +1050,7 @@ export default function BootcampLearningPlayerPage() {
                       )}
 
                       {nextSessionId && (
-                        (isSessionCompleted || (currentSession.type === 'LIVE' && currentSession.attendance?.status === 'ABSENT')) ? (
+                        (isSessionCompleted || (currentSession.type === 'LIVE' && (currentSession.isLiveEnded || currentSession.attendance?.status === 'ABSENT'))) ? (
                           <Link
                             href={ROUTES.LEARN_BOOTCAMP_SESSION(bootcampId, nextSessionId)}
                             style={{ textDecoration: 'none' }}
