@@ -655,14 +655,14 @@ export default function BootcampLearningPlayerPage() {
                   <div style={{
                     padding: '14px 18px',
                     borderRadius: 12,
-                    background: '#018556',
-                    border: '1.5px solid #018556',
+                    background: '#FAE653',
+                    border: '1.5px solid #e5cf35',
                     display: 'flex',
                     alignItems: 'center',
                     gap: 10,
                   }}>
-                    <CheckCircle2 size={17} color="#ffffff" />
-                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#ffffff' }}>
+                    <CheckCircle2 size={17} color="#0f172a" />
+                    <span style={{ fontSize: '13px', fontWeight: 700, color: '#0f172a' }}>
                       {currentSession.attendance.status === 'EXCUSED' ? 'Izin kehadiran telah disetujui.' : 'Kehadiran sesi live ini telah terverifikasi.'}
                     </span>
                   </div>
