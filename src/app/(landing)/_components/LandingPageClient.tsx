@@ -20,6 +20,7 @@ import { motion, useScroll, useTransform, AnimatePresence } from "framer-motion"
 import LandingEbookSection from './LandingEbookSection'
 import { DiamondPattern } from '@/components/ui/diamond-pattern'
 import { PopButton } from "@/components/ui/PopButton"
+import { NumberOdometer } from "@/components/ui/number-odometer"
 
 import type { FeaturedBootcamp, FeaturedCourse, FeaturedWebinar } from '../page'
 
@@ -471,10 +472,10 @@ export default function LandingPageClient({
       {/* STATS SECTION */}
       <section className="bg-white py-14 md:py-20 border-b border-gray-100">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.7 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
           className="max-w-5xl mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center divide-y md:divide-y-0 md:divide-x divide-gray-100"
         >
           {[
@@ -483,10 +484,12 @@ export default function LandingPageClient({
             { key: 'stats_mentors',   val: config['stats_mentors'] || '15+',   label: 'Mentor Expert',    color: 'text-[#03764F]' },
             { key: 'stats_projects',  val: config['stats_projects'] || '100+', label: 'Proyek Selesai',   color: 'text-[#D97706]' },
           ].map((s, i) => (
-            <div key={i} className="flex-1 flex flex-col items-center justify-center py-8 md:py-0 px-8 text-center gap-1">
-              <span className={`text-[44px] md:text-[56px] font-black ${s.color} tracking-tight leading-none`}>
-                {s.val}
-              </span>
+            <div key={s.key} className="flex-1 flex flex-col items-center justify-center py-8 md:py-0 px-8 text-center gap-1">
+              <NumberOdometer
+                value={s.val}
+                delay={i * 0.09}
+                className={`text-[44px] md:text-[56px] font-black ${s.color} tracking-tight leading-none`}
+              />
               <span className="text-[12px] text-gray-500 font-semibold mt-2 tracking-wide">
                 {s.label}
               </span>
