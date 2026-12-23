@@ -282,6 +282,8 @@ export default function TearButton({
     [stepFlight, stepSwing]
   )
 
+  const tickRef = useRef<(now: number) => void>(() => {})
+
   const tick = useCallback(
     (now: number) => {
       const s = sim.current
@@ -297,14 +299,14 @@ export default function TearButton({
           setPhase('torn')
           return
         }
-        s.raf = requestAnimationFrame(tick)
+        s.raf = requestAnimationFrame((t) => tickRef.current(t))
         return
       }
       drawTear()
       if (finished) {
         s.auto = 0
         detach()
-        s.raf = requestAnimationFrame(tick)
+        s.raf = requestAnimationFrame((t) => tickRef.current(t))
         return
       }
       const resting =
@@ -312,7 +314,7 @@ export default function TearButton({
         Math.abs(s.angle) < 0.02 &&
         Math.abs(s.speed) < 0.05
       if (!resting) {
-        s.raf = requestAnimationFrame(tick)
+        s.raf = requestAnimationFrame((t) => tickRef.current(t))
         return
       }
       s.angle = 0
@@ -323,6 +325,10 @@ export default function TearButton({
     },
     [advance, detach, drawFlight, drawTear]
   )
+
+  useEffect(() => {
+    tickRef.current = tick
+  }, [tick])
 
   const wake = useCallback(() => {
     const s = sim.current

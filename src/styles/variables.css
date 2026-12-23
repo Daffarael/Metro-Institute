@@ -6,8 +6,8 @@
 
 :root {
   /* ── Brand Colors ────────────────────────────────────────── */
-  --color-primary: #018556;
-  --color-primary-dark: #016b44;
+  --color-primary: #01754A;
+  --color-primary-dark: #015D3B;
   --color-primary-light: #e6f4ef;
   --color-primary-xlight: #f0faf6;
 
@@ -25,13 +25,13 @@
   --color-border-subtle: #F1F3F5;
 
   --color-text-primary: #0D1117;
-  --color-text-secondary: #6C757D;
-  --color-text-tertiary: #ADB5BD;
-  --color-text-disabled: #CED4DA;
+  --color-text-secondary: #4B5563;
+  --color-text-tertiary: #596573;
+  --color-text-disabled: #6B7280;
   --color-text-inverse: #FFFFFF;
 
   /* ── Semantic Colors ─────────────────────────────────────── */
-  --color-success: #018556;
+  --color-success: #01754A;
   --color-success-bg: #e6f4ef;
   --color-warning: #D97706;
   --color-warning-bg: #FEF3C7;

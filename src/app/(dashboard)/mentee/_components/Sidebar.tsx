@@ -242,13 +242,13 @@ export function Sidebar({
           {branchItems.map((group, idx) => {
             if (!group.children) {
               return (
-                <Link key={idx} href={group.value} className="btn btn-ghost btn-sm" style={{ padding: 8, height: 40, width: 40 }}>
+                <Link key={idx} href={group.value} aria-label={group.label} title={group.label} className="btn btn-ghost btn-sm" style={{ padding: 8, height: 40, width: 40 }}>
                   <group.icon size={20} color={pathname === group.value ? 'var(--color-primary)' : 'var(--color-text-primary)'} />
                 </Link>
               )
             }
             return group.children.map((child, cIdx) => (
-              <Link key={`${idx}-${cIdx}`} href={child.value} className="btn btn-ghost btn-sm" style={{ padding: 8, height: 40, width: 40 }}>
+              <Link key={`${idx}-${cIdx}`} href={child.value} aria-label={child.label} title={child.label} className="btn btn-ghost btn-sm" style={{ padding: 8, height: 40, width: 40 }}>
                 <child.icon size={20} color={pathname.startsWith(child.value) ? 'var(--color-primary)' : 'var(--color-text-primary)'} />
               </Link>
             ))
@@ -291,10 +291,10 @@ export function Sidebar({
               </div>
               
               <div style={{ display: 'flex', gap: '4px', flexShrink: 0 }}>
-                <Link onClick={() => isMobile && setIsMobileOpen?.(false)} href={ROUTES.SETTINGS} title="Pengaturan" style={{ color: 'var(--color-text-tertiary)', padding: '6px', borderRadius: 'var(--radius-md)' }} onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-text-primary)'; e.currentTarget.style.background = 'var(--color-bg)'; }} onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-text-tertiary)'; e.currentTarget.style.background = 'transparent'; }}>
+                <Link onClick={() => isMobile && setIsMobileOpen?.(false)} href={ROUTES.SETTINGS} aria-label="Pengaturan" title="Pengaturan" style={{ color: 'var(--color-text-tertiary)', padding: '6px', borderRadius: 'var(--radius-md)' }} onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-text-primary)'; e.currentTarget.style.background = 'var(--color-bg)'; }} onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-text-tertiary)'; e.currentTarget.style.background = 'transparent'; }}>
                   <Settings size={16} />
                 </Link>
-                <button onClick={() => { if (isMobile) setIsMobileOpen?.(false); handleLogout(); }} title="Keluar" style={{ color: 'var(--color-text-tertiary)', padding: '6px', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: 'var(--radius-md)' }} onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-error)'; e.currentTarget.style.background = 'var(--color-error-light)'; }} onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-text-tertiary)'; e.currentTarget.style.background = 'transparent'; }}>
+                <button type="button" aria-label="Keluar" onClick={() => { if (isMobile) setIsMobileOpen?.(false); handleLogout(); }} title="Keluar" style={{ color: 'var(--color-text-tertiary)', padding: '6px', background: 'transparent', border: 'none', cursor: 'pointer', borderRadius: 'var(--radius-md)' }} onMouseEnter={(e) => { e.currentTarget.style.color = 'var(--color-error)'; e.currentTarget.style.background = 'var(--color-error-light)'; }} onMouseLeave={(e) => { e.currentTarget.style.color = 'var(--color-text-tertiary)'; e.currentTarget.style.background = 'transparent'; }}>
                   <LogOut size={16} />
                 </button>
               </div>

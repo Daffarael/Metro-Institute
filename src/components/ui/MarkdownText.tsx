@@ -482,7 +482,6 @@ function ImageBlock({ src, alt = '', caption = '' }: ImageBlockProps) {
             e.currentTarget.style.boxShadow = '0 2px 10px rgba(0, 0, 0, 0.05)'
           }}
         >
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
             alt={alt || 'Gambar'}
@@ -603,7 +602,6 @@ function ImageBlock({ src, alt = '', caption = '' }: ImageBlockProps) {
             </button>
           </div>
 
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}
             alt={alt || 'Pratinjau gambar'}

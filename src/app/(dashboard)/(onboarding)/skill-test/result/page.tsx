@@ -7,6 +7,7 @@ import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { useAuthStore, Field } from '@/stores/auth.store'
 import { ROUTES, FIELD_LABELS } from '@/lib/utils'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 interface SkillResult {
   scores: Record<string, number>
@@ -43,12 +44,7 @@ export default function SkillTestResultPage() {
   })
 
   if (isLoading || !result) {
-    return (
-      <div style={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
-        <div className="spinner spinner-lg" />
-        <p style={{ color: '#999', fontSize: 14 }}>Memproses hasil analisismu...</p>
-      </div>
-    )
+    return <LoadingScreen label="Memproses hasil analisismu..." className="min-h-dvh bg-white" />
   }
 
   const fields = Object.entries(result.scores).sort(([, a], [, b]) => b - a) as [Field, number][]

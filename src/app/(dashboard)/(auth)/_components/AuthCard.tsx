@@ -25,12 +25,12 @@ const loginSchema = z.object({
 type LoginForm = z.infer<typeof loginSchema>
 
 const registerSchema = z.object({
-  name: z.string().min(2, 'Nama minimal 2 karakter'),
+  name: z.string().min(2, 'Nama minimal 2 karakter').max(80, 'Nama maksimal 80 karakter'),
   email: z.string().email('Format email tidak valid'),
   phone: z.string()
-    .min(9, 'Nomor WhatsApp minimal 9 digit')
-    .max(15, 'Nomor WhatsApp terlalu panjang')
-    .regex(/^[0-9+]+$/, 'Hanya boleh angka dan tanda +'),
+    .min(10, 'Nomor WhatsApp minimal 10 digit')
+    .max(15, 'Nomor WhatsApp maksimal 15 digit')
+    .regex(/^(08|62|\+62)[0-9]+$/, 'Awali dengan 08, 62, atau +62 dan hanya angka'),
   password: z.string()
     .min(8, 'Password minimal 8 karakter, mengandung huruf kapital, huruf kecil, dan angka')
     .regex(/[A-Z]/, 'Password minimal 8 karakter, mengandung huruf kapital, huruf kecil, dan angka')

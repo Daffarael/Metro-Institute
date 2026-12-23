@@ -1,4 +1,3 @@
-/* eslint-disable */
 'use client'
 
 import { useEffect, useState } from 'react'
@@ -15,11 +14,11 @@ import { PopButton } from '@/components/ui/PopButton'
 import '../login/Login10.css'
 
 const completeSchema = z.object({
-  name: z.string().min(2, 'Nama minimal 2 karakter'),
+  name: z.string().min(2, 'Nama minimal 2 karakter').max(80, 'Nama maksimal 80 karakter'),
   phone: z.string()
-    .min(9, 'Nomor WhatsApp minimal 9 digit')
-    .max(15, 'Nomor WhatsApp terlalu panjang')
-    .regex(/^[0-9+]+$/, 'Hanya boleh angka dan tanda +'),
+    .min(10, 'Nomor WhatsApp minimal 10 digit')
+    .max(15, 'Nomor WhatsApp maksimal 15 digit')
+    .regex(/^(08|62|\+62)[0-9]+$/, 'Awali dengan 08, 62, atau +62 dan hanya angka'),
 })
 type CompleteForm = z.infer<typeof completeSchema>
 

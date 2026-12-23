@@ -52,6 +52,8 @@ export default function CleanCombobox({
 
   const isPlaceholder = !selectedOption || selectedOption.value === '' || selectedOption.value === 'ALL'
 
+  const listId = React.useId()
+
   return (
     <div ref={containerRef} style={{ position: 'relative', width, minWidth: 160 }}>
 
@@ -60,6 +62,7 @@ export default function CleanCombobox({
         type="button"
         role="combobox"
         aria-expanded={isOpen}
+        aria-controls={listId}
         className="no-anim"
         onClick={() => setIsOpen(o => !o)}
         suppressHydrationWarning

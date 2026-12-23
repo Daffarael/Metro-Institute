@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 import { useRouter } from "next/navigation";
 
@@ -340,6 +339,7 @@ export function TreeFolder({
       <button
         type="button"
         role="treeitem"
+        aria-selected={isExpanded}
         aria-expanded={isExpanded}
         aria-controls={contentId}
         disabled={disabled}
@@ -507,7 +507,7 @@ export function TreeSection({
   );
 }
 
-export interface TreeViewProps extends HTMLAttributes<HTMLElement> {
+export interface TreeViewProps extends Omit<HTMLAttributes<HTMLElement>, 'onSelect'> {
   selectedId?: string;
   defaultSelectedId?: string;
   onSelect?: (id: string) => void;

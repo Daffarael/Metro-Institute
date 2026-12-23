@@ -33,6 +33,7 @@ export function MenuToggle({
 			<input 
                 style={{ display: 'none' }} 
                 type="checkbox" 
+                aria-label={open ? 'Bentangkan menu samping' : 'Ciutkan menu samping'}
                 onChange={() => onOpenChange(!open)} 
                 checked={open} 
             />

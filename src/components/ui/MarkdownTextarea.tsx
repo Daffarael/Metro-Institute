@@ -326,7 +326,7 @@ export const MarkdownTextarea = forwardRef<HTMLTextAreaElement, MarkdownTextarea
       const selected = currentValue.slice(start, end)
 
       let replacement = ''
-      let newCursorStart = start + prefix.length
+      const newCursorStart = start + prefix.length
       let newCursorEnd = newCursorStart
 
       if (selected.length > 0) {
@@ -1261,7 +1261,6 @@ export const MarkdownTextarea = forwardRef<HTMLTextAreaElement, MarkdownTextarea
                   <div>
                     {imageUrl ? (
                       <div style={{ position: 'relative', width: '100%', height: 150, borderRadius: 10, overflow: 'hidden', border: '1px solid #e2e8f0', background: '#f8fafc' }}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={imageUrl} alt="Preview" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
                         <button
                           type="button"

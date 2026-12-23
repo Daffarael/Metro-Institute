@@ -16,6 +16,7 @@ import {
 import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { ROUTES, formatDuration, formatDate } from '@/lib/utils'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 import { CardTabs } from '@/components/ui/AnimatedTabs'
 import CourseVideoPlayer from '@/components/CourseVideoPlayer'
 import LiveJoinConfirmModal from '@/components/mentee/LiveJoinConfirmModal'
@@ -331,12 +332,7 @@ export default function BootcampLearningPlayerPage() {
   }, [isCompleted, data, completeMutation])
 
   if (isLoading || !mounted) {
-    return (
-      <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
-        <Loader2 size={36} className="animate-spin" color="var(--color-primary)" />
-        <p style={{ color: 'var(--color-text-secondary)', fontSize: '14px' }}>Memuat materi bootcamp...</p>
-      </div>
-    )
+    return <LoadingScreen fullScreen={false} label="Memuat materi bootcamp..." />
   }
 
   if (isError || !data) {

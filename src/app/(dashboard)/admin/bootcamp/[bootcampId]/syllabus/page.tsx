@@ -196,7 +196,7 @@ function AddSessionModal({ bootcampId, chapterId, editSession, onClose }: any) {
       const rawDurMin = form.durationMin === '' || form.durationMin === null || form.durationMin === undefined ? 0 : Number(form.durationMin)
       const safeDurMin = isNaN(rawDurMin) ? 0 : Math.max(0, rawDurMin)
 
-      let payload: any = { 
+      const payload: any = { 
         ...form, 
         scheduledAt: scheduledIso,
         liveScheduledAt: scheduledIso,
@@ -705,7 +705,7 @@ function SortableChapterItem({ chapter, bootcampId, setDeleteTarget, onAddSessio
               <SortableContext items={sessionIds} strategy={verticalListSortingStrategy}>
                 {chapter.sessions.length === 0 ? (
                   <div style={{ padding: 'var(--space-6)', color: 'var(--color-text-tertiary)', fontSize: 'var(--text-sm)', textAlign: 'center', fontStyle: 'italic' }}>
-                    Belum ada materi di bab ini. Klik tombol "Tambah" di atas.
+                    Belum ada materi di bab ini. Klik tombol &quot;Tambah&quot; di atas.
                   </div>
                 ) : (
                   chapter.sessions.map((session: any, index: number) => (

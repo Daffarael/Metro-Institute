@@ -45,10 +45,6 @@ function StarRating({ rating }: { rating: number }) {
   )
 }
 
-let _cachedReviews: Review[] = []
-let _cachedPagination: any = null
-let _reviewsHasLoaded = false
-
 export default function AdminReviewsPage() {
   const [filters, setFilters] = useState<Filters>({ page: 1, limit: 20 })
   const qc = useQueryClient()
@@ -59,14 +55,8 @@ export default function AdminReviewsPage() {
     staleTime: 2 * 60 * 1000,
   })
 
-  if (data?.items !== undefined) {
-    _cachedReviews = data.items
-    _cachedPagination = data.pagination
-    _reviewsHasLoaded = true
-  }
-
-  const items: Review[] = _cachedReviews
-  const pagination = _cachedPagination
+  const items: Review[] = data?.items ?? []
+  const pagination = data?.pagination
 
   const getEmptyMessage = () => {
     if (filters.isVisible === undefined && filters.rating === undefined) {
@@ -126,7 +116,7 @@ export default function AdminReviewsPage() {
       {/* Table */}
       <div style={{ minHeight: 400 }}>
         <AnimatePresence mode="wait">
-          {!_reviewsHasLoaded && isLoading ? (
+          {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={10} cols={6} />
             </motion.div>
@@ -172,7 +162,7 @@ export default function AdminReviewsPage() {
                           <td style={{ padding: 'var(--space-3) var(--space-4)', maxWidth: 240 }}>
                             {commentText ? (
                               <div style={{ fontSize: 'var(--text-sm)', color: 'var(--color-text-secondary)', overflow: 'hidden', display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical' }}>
-                                "{commentText}"
+                                &quot;{commentText}&quot;
                               </div>
                             ) : <span style={{ color: 'var(--color-text-tertiary)', fontStyle: 'italic', fontSize: '12px' }}>Tanpa komentar</span>}
                           </td>

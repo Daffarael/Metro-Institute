@@ -602,7 +602,7 @@ export default function AdminWebinarParticipantsPage() {
                         {p.certificate ? (
                           <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
                             <a
-                              href={`/verify/${p.certificate.credentialId}`}
+                              href={`/certificate/${p.certificate.credentialId}`}
                               target="_blank"
                               rel="noopener noreferrer"
                               style={{

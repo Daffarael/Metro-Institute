@@ -8,6 +8,7 @@ import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { useAuthStore } from '@/stores/auth.store'
 import { ROUTES } from '@/lib/utils'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 interface Question {
   id: string
@@ -72,6 +73,16 @@ export default function SkillTestPage() {
     }))
   }, [])
 
+  const handleNext = (skipAnswer = false, currentAnswers = answers) => {
+    if (!questions) return
+    if (currentIdx < questions.length - 1) {
+      setCurrentIdx(currentIdx + 1)
+      setTimeLeft(QUESTION_TIME)
+    } else {
+      submitMutation.mutate(currentAnswers)
+    }
+  }
+
   // Timer
   useEffect(() => {
     if (!questions || isLoading || showIntro) return
@@ -107,16 +118,6 @@ export default function SkillTestPage() {
         handleNext(false, newAnswers)
       }, 350)
     }, 600)
-  }
-
-  const handleNext = (skipAnswer = false, currentAnswers = answers) => {
-    if (!questions) return
-    if (currentIdx < questions.length - 1) {
-      setCurrentIdx(currentIdx + 1)
-      setTimeLeft(QUESTION_TIME)
-    } else {
-      submitMutation.mutate(currentAnswers)
-    }
   }
 
   if (isLoading || !questions) return <SkillTestLoader />
@@ -348,10 +349,5 @@ export default function SkillTestPage() {
 }
 
 function SkillTestLoader() {
-  return (
-    <div style={{ minHeight: '100dvh', background: '#f9f9f9', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
-      <div className="spinner spinner-lg" />
-      <p style={{ fontSize: 14, color: '#888', fontWeight: 500 }}>Menyiapkan soal...</p>
-    </div>
-  )
+  return <LoadingScreen label="Menyiapkan soal..." className="min-h-dvh bg-[#f9f9f9]" />
 }

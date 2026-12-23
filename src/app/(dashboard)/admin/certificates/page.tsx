@@ -21,10 +21,6 @@ import { Dialog, DialogContent } from '@/components/ui/dialog'
 import { toast } from 'sonner'
 import { motion, AnimatePresence } from 'framer-motion'
 
-let _cachedCertificates: Certificate[] = []
-let _cachedPagination: any = null
-let _certificatesHasLoaded = false
-
 interface Certificate {
   id: string; credentialId: string; productType: string; issuedAt: string
   user: { id: string; name: string; email: string }
@@ -42,14 +38,8 @@ export default function AdminCertificatesPage() {
     staleTime: 5 * 60 * 1000,
   })
 
-  if (data !== undefined) {
-    _cachedCertificates = data.items || []
-    _cachedPagination = data.pagination
-    _certificatesHasLoaded = true
-  }
-
-  const items = _cachedCertificates
-  const pagination = _cachedPagination
+  const items: Certificate[] = data?.items || []
+  const pagination = data?.pagination
 
   const getEmptyMessage = () => {
     if (!filters.productType) {
@@ -109,7 +99,7 @@ export default function AdminCertificatesPage() {
 
       {/* Table */}
       <AnimatePresence mode="wait">
-        {!_certificatesHasLoaded && isLoading ? (
+        {!data && isLoading ? (
           <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <AdminTableSkeleton rows={10} cols={6} />
           </motion.div>

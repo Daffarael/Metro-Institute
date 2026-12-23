@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import * as React from "react";
@@ -26,28 +25,28 @@ const containerVariants = {
   expanded: {
     y: 0, opacity: 1, width: "auto",
     transition: {
-      y: { type: "spring", damping: 18, stiffness: 250 },
+      y: { type: "spring" as const, damping: 18, stiffness: 250 },
       opacity: { duration: 0.3 },
-      type: "spring", damping: 20, stiffness: 300,
+      type: "spring" as const, damping: 20, stiffness: 300,
       staggerChildren: 0.07, delayChildren: 0.2,
     },
   },
   collapsed: {
     y: 0, opacity: 1, width: "3rem",
     transition: {
-      type: "spring", damping: 20, stiffness: 300,
+      type: "spring" as const, damping: 20, stiffness: 300,
       when: "afterChildren", staggerChildren: 0.05, staggerDirection: -1,
     },
   },
 };
 
 const logoVariants = {
-  expanded: { opacity: 1, x: 0, rotate: 0, transition: { type: "spring", damping: 15 } },
+  expanded: { opacity: 1, x: 0, rotate: 0, transition: { type: "spring" as const, damping: 15 } },
   collapsed: { opacity: 0, x: -25, rotate: -180, transition: { duration: 0.3 } },
 };
 
 const itemVariants = {
-  expanded: { opacity: 1, x: 0, scale: 1, transition: { type: "spring", damping: 15 } },
+  expanded: { opacity: 1, x: 0, scale: 1, transition: { type: "spring" as const, damping: 15 } },
   collapsed: { opacity: 0, x: -20, scale: 0.95, transition: { duration: 0.2 } },
 };
 
@@ -55,7 +54,7 @@ const collapsedIconVariants = {
   expanded: { opacity: 0, scale: 0.8, transition: { duration: 0.2 } },
   collapsed: {
     opacity: 1, scale: 1,
-    transition: { type: "spring", damping: 15, stiffness: 300, delay: 0.15 },
+    transition: { type: "spring" as const, damping: 15, stiffness: 300, delay: 0.15 },
   },
 };
 
@@ -222,6 +221,8 @@ export function AnimatedNavFramer({ items = DEFAULT_NAV_ITEMS }: { items?: NavIt
               className="flex flex-col items-center"
             >
               <motion.button
+                type="button"
+                aria-label={mobileOpen ? "Tutup menu navigasi" : "Buka menu navigasi"}
                 initial={{ y: -80, opacity: 0 }}
                 animate={{ y: 0, opacity: 1 }}
                 transition={{ type: "spring", damping: 18, stiffness: 250 }}

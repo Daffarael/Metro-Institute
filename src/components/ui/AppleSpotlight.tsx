@@ -94,6 +94,7 @@ const SpotlightInput = ({
           suppressHydrationWarning
           ref={inputRef}
           type="text"
+          aria-label="Cari kursus, bootcamp, atau menu navigasi"
           value={value}
           onChange={(e) => onChange(e.target.value)}
           className="as-input"

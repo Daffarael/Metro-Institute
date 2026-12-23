@@ -60,10 +60,6 @@ const TD_STYLE: React.CSSProperties = {
   color: 'var(--color-text-primary)',
 }
 
-let _cachedMentees: Mentee[] = []
-let _cachedTotal = 0
-let _menteesHasLoaded = false
-
 // ── Page ──────────────────────────────────────────
 export default function AdminMenteesPage() {
   const [search, setSearch] = useState('')
@@ -101,14 +97,8 @@ export default function AdminMenteesPage() {
     }).then((r) => r.data),
   })
 
-  if (data?.data !== undefined) {
-    _cachedMentees = data.data
-    _cachedTotal = data.meta?.total || 0
-    _menteesHasLoaded = true
-  }
-
-  const mentees    = _cachedMentees
-  const total      = _cachedTotal
+  const mentees    = data?.data ?? []
+  const total      = data?.meta?.total || 0
   const totalPages = Math.ceil(total / limit)
 
   const isFiltered = !!(debouncedSearch || field || badge)
@@ -147,7 +137,7 @@ export default function AdminMenteesPage() {
 
       {/* Table */}
       <AnimatePresence mode="wait">
-        {!_menteesHasLoaded && isLoading ? (
+        {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={8} cols={7} />
             </motion.div>

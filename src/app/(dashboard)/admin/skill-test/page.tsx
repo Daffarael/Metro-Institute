@@ -482,10 +482,6 @@ function QuestionModal({
   )
 }
 
-let _cachedSkillTests: SkillTestQuestion[] = []
-let _cachedPagination: any = null
-let _skillTestHasLoaded = false
-
 // ─────────────────────────────────────────────
 // Main Page
 // ─────────────────────────────────────────────
@@ -513,14 +509,8 @@ export default function AdminSkillTestPage() {
     staleTime: 2 * 60 * 1000,
   })
 
-  if (data?.items !== undefined) {
-    _cachedSkillTests = data.items
-    _cachedPagination = data.pagination
-    _skillTestHasLoaded = true
-  }
-
-  const pagination = _cachedPagination
-  const [items, setItems] = useState<SkillTestQuestion[]>(_cachedSkillTests)
+  const pagination = data?.pagination
+  const [items, setItems] = useState<SkillTestQuestion[]>(() => data?.items ?? [])
 
   useEffect(() => {
     if (data?.items) setItems(data.items)
@@ -640,7 +630,7 @@ export default function AdminSkillTestPage() {
 
       {/* List */}
       <AnimatePresence mode="wait">
-        {!_skillTestHasLoaded && isLoading ? (
+        {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={8} cols={1} />
             </motion.div>

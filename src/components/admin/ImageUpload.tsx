@@ -87,7 +87,6 @@ export default function ImageUpload({ value, onChange }: ImageUploadProps) {
           border: '1px solid var(--color-border)', overflow: 'hidden',
           background: 'var(--color-surface)'
         }}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
           <img src={value} alt="Thumbnail preview" style={{ width: '100%', height: '100%', objectFit: 'cover' }} />
           <button
             type="button"

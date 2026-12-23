@@ -117,7 +117,7 @@ const inputStyle: React.CSSProperties = {
 }
 
 // Helper to format Date/ISO string to "YYYY-MM-DD" in local WIB timezone for <input type="date">
-export function toLocalDateInput(dateVal: string | Date | null | undefined): string {
+function toLocalDateInput(dateVal: string | Date | null | undefined): string {
   if (!dateVal) return ''
   const d = new Date(dateVal)
   if (isNaN(d.getTime())) return ''
@@ -512,10 +512,6 @@ function BootcampModal({
 }
 
 // ─── Page ──────────────────────────────────────────────────
-let _cachedBootcamps: Bootcamp[] = []
-let _cachedPagination: any = null
-let _bootcampHasLoaded = false
-
 export default function AdminBootcampPage() {
   const [filters, setFilters] = useState<BootcampFilters>({ page: 1, limit: 10 })
   const [search, setSearch] = useState('')
@@ -552,14 +548,8 @@ export default function AdminBootcampPage() {
     staleTime: 2 * 60 * 1000,
   })
 
-  if (data?.items !== undefined) {
-    _cachedBootcamps = data.items
-    _cachedPagination = data.pagination
-    _bootcampHasLoaded = true
-  }
-
-  const items: Bootcamp[] = _cachedBootcamps
-  const pagination = _cachedPagination
+  const items: Bootcamp[] = data?.items ?? []
+  const pagination = data?.pagination
 
   // Debounce search
   useEffect(() => {
@@ -630,7 +620,7 @@ export default function AdminBootcampPage() {
       {/* Table */}
       <div style={{ minHeight: 400 }}>
         <AnimatePresence mode="wait">
-          {!_bootcampHasLoaded && isLoading ? (
+          {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={8} cols={9} />
             </motion.div>

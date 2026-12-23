@@ -392,10 +392,6 @@ function CourseModal({ course, onClose }: { course?: MiniCourse; onClose: () => 
 }
 
 // ─── Page ──────────────────────────────────────────────────
-let _cachedCourses: MiniCourse[] = []
-let _cachedPagination: any = null
-let _courseHasLoaded = false
-
 export default function AdminMiniCoursePage() {
   const [filters, setFilters] = useState<Filters>({ page: 1, limit: 10 })
   const [search, setSearch] = useState('')
@@ -410,18 +406,10 @@ export default function AdminMiniCoursePage() {
     staleTime: 2 * 60 * 1000,
   })
 
-  if (Array.isArray(data)) {
-    _cachedCourses = data
-    _cachedPagination = { page: filters.page, limit: filters.limit, total: data.length, totalPages: Math.ceil(data.length / filters.limit) }
-    _courseHasLoaded = true
-  } else if (data?.items !== undefined) {
-    _cachedCourses = data.items
-    _cachedPagination = data.pagination
-    _courseHasLoaded = true
-  }
-
-  const items: MiniCourse[] = _cachedCourses
-  const pagination = _cachedPagination
+  const items: MiniCourse[] = Array.isArray(data) ? data : (data?.items ?? [])
+  const pagination = Array.isArray(data)
+    ? { page: filters.page, limit: filters.limit, total: data.length, totalPages: Math.ceil(data.length / filters.limit) }
+    : data?.pagination
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -505,7 +493,7 @@ export default function AdminMiniCoursePage() {
       {/* Table */}
       <div style={{ minHeight: 400 }}>
         <AnimatePresence mode="wait">
-          {!_courseHasLoaded && isLoading ? (
+          {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={8} cols={9} />
             </motion.div>

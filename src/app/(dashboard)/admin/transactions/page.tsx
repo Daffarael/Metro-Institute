@@ -27,10 +27,6 @@ interface Tx {
 }
 interface Filters { status?: string; productType?: string; search?: string; page: number; limit: number }
 
-let _cachedTxs: Tx[] = []
-let _cachedTotal = 0
-let _txsHasLoaded = false
-
 export default function AdminTransactionsPage() {
   const [filters, setFilters] = useState<Filters>({ page: 1, limit: 20 })
   const [search, setSearch] = useState('')
@@ -41,12 +37,6 @@ export default function AdminTransactionsPage() {
     queryFn: () => api.get('/admin/transactions', { params: filters }).then(r => r.data),
     staleTime: 60 * 1000,
   })
-
-  if (data?.data !== undefined) {
-    _cachedTxs = data.data
-    _cachedTotal = data.meta?.total ?? 0
-    _txsHasLoaded = true
-  }
 
   // Auto-search debounce
   useEffect(() => {
@@ -81,8 +71,8 @@ export default function AdminTransactionsPage() {
     return `Sistem tidak menemukan data Transaksi dengan kriteria: ${parts.join(', ')}.`
   }
 
-  const txs: Tx[] = _cachedTxs
-  const total = _cachedTotal
+  const txs: Tx[] = data?.data ?? []
+  const total = data?.meta?.total ?? 0
   const totalPages = Math.ceil(total / filters.limit)
 
   const isFiltered = !!(filters.search || filters.status || filters.productType)
@@ -173,7 +163,7 @@ export default function AdminTransactionsPage() {
 
       {/* Table */}
       <AnimatePresence mode="wait">
-        {!_txsHasLoaded && isLoading ? (
+        {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={8} cols={7} />
             </motion.div>

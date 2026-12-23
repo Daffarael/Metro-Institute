@@ -2,11 +2,12 @@
 
 import * as React from "react"
 import { useSearchParams, useRouter } from 'next/navigation'
-import { CheckCircle, RefreshCw, Loader2 } from "lucide-react"
+import { CheckCircle, RefreshCw } from "lucide-react"
 import { motion, AnimatePresence } from "motion/react"
 import api from '@/lib/axios'
 import { ROUTES } from '@/lib/utils'
 import { toast } from 'sonner'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 import { Button } from "@/components/ui/button"
 import {
@@ -143,7 +144,7 @@ function VerifyEmailContent() {
 
 export default function VerifyEmailPage() {
   return (
-    <React.Suspense fallback={<div className="min-h-screen flex items-center justify-center bg-slate-50"><Loader2 className="w-8 h-8 animate-spin text-slate-400" /></div>}>
+    <React.Suspense fallback={<LoadingScreen className="bg-slate-50" />}>
       <VerifyEmailContent />
     </React.Suspense>
   )

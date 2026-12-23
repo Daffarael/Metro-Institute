@@ -25,10 +25,6 @@ import CleanCombobox from '@/components/admin/CleanCombobox'
 import { Checkbox } from '@/components/ui/checkbox'
 import { toast } from 'sonner'
 
-let _cachedVouchers: Voucher[] = []
-let _cachedPagination: any = null
-let _vouchersHasLoaded = false
-
 // ─── Types ─────────────────────────────────────────────────
 interface Voucher {
   id: string
@@ -348,14 +344,8 @@ export default function AdminVouchersPage() {
     staleTime: 2 * 60 * 1000,
   })
 
-  if (data?.items !== undefined) {
-    _cachedVouchers = data.items
-    _cachedPagination = data.pagination
-    _vouchersHasLoaded = true
-  }
-
-  const items: Voucher[] = _cachedVouchers
-  const pagination = _cachedPagination
+  const items: Voucher[] = data?.items ?? []
+  const pagination = data?.pagination
 
   const deleteMutation = useMutation({
     mutationFn: (id: string) => api.delete(`/voucher/${id}`),
@@ -407,7 +397,7 @@ export default function AdminVouchersPage() {
 
       {/* Table */}
       <AnimatePresence mode="wait">
-        {!_vouchersHasLoaded && isLoading ? (
+        {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={8} cols={8} />
             </motion.div>

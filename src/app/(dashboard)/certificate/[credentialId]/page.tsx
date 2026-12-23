@@ -41,15 +41,15 @@ export default function DownloadCertificatePage() {
 
   if (isLoading) {
     return (
-      <div style={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc' }}>
+      <main style={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc' }}>
         <Loader2 size={32} className="animate-spin text-primary" />
-      </div>
+      </main>
     )
   }
 
   if (error || !data) {
     return (
-      <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', padding: 24, textAlign: 'center' }}>
+      <main style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', padding: 24, textAlign: 'center' }}>
         <div style={{ width: 80, height: 80, borderRadius: '50%', background: '#fee2e2', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24 }}>
           <AlertTriangle size={40} color="#ef4444" />
         </div>
@@ -59,7 +59,7 @@ export default function DownloadCertificatePage() {
           <ArrowLeft size={16} />
           Kembali
         </button>
-      </div>
+      </main>
     )
   }
 
@@ -83,7 +83,7 @@ export default function DownloadCertificatePage() {
 
   if (!template?.bgImage) {
     return (
-      <div style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', padding: 24, textAlign: 'center' }}>
+      <main style={{ minHeight: '100dvh', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#f8fafc', padding: 24, textAlign: 'center' }}>
         <div style={{ width: 80, height: 80, borderRadius: '50%', background: '#fef3c7', display: 'flex', alignItems: 'center', justifyContent: 'center', marginBottom: 24 }}>
           <AlertTriangle size={40} color="#f59e0b" />
         </div>
@@ -93,12 +93,12 @@ export default function DownloadCertificatePage() {
           <ArrowLeft size={16} />
           Kembali
         </button>
-      </div>
+      </main>
     )
   }
 
   return (
-    <div style={{ minHeight: '100dvh', background: '#f8fafc', padding: '40px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center' }} className="print-wrapper">
+    <main style={{ minHeight: '100dvh', background: '#f8fafc', padding: '40px 24px', display: 'flex', flexDirection: 'column', alignItems: 'center' }} className="print-wrapper">
       <style dangerouslySetInnerHTML={{__html: `
         @media print {
           @page { size: 800px 600px; margin: 0; }
@@ -197,6 +197,6 @@ export default function DownloadCertificatePage() {
           ))}
         </div>
       </div>
-    </div>
+    </main>
   )
 }

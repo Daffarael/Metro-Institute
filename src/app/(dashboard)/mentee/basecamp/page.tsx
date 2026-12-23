@@ -198,9 +198,9 @@ export default function BasecampPage() {
                       <div style={{ fontSize: '11px', fontWeight: 600, color: 'rgba(255,255,255,0.6)', marginBottom: 6, textTransform: 'uppercase', letterSpacing: '0.06em' }}>
                         {data.continueLearning.sessionTitle}
                       </div>
-                      <h3 style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'white', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
+                      <h2 style={{ fontSize: 'var(--text-lg)', fontWeight: 700, color: 'white', lineHeight: 1.3, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>
                         {data.continueLearning.title}
-                      </h3>
+                      </h2>
                     </div>
                     <div style={{ display: 'flex', alignItems: 'center', gap: 12, flexShrink: 0 }}>
                       <div style={{ position: 'relative', width: 44, height: 44 }}>
@@ -468,9 +468,14 @@ export default function BasecampPage() {
                       ) : (
                         <button
                           type="button"
+                          disabled={!isSoon}
                           onClick={() => isSoon && setSelectedLiveUrl(live.liveUrl)}
                           className={`btn btn-sm ${isSoon ? 'btn-primary' : 'btn-secondary'}`}
-                          style={{ flexShrink: 0, opacity: isSoon ? 1 : 0.5, pointerEvents: isSoon ? 'auto' : 'none', fontSize: '12px' }}>
+                          style={{
+                            flexShrink: 0,
+                            fontSize: '12px',
+                            ...(isSoon ? {} : { background: '#F3F4F6', color: '#4B5563', borderColor: '#E5E7EB', cursor: 'not-allowed' }),
+                          }}>
                           Masuk
                         </button>
                       )}

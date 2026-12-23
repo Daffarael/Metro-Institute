@@ -5,7 +5,7 @@ import { twMerge } from 'tailwind-merge'
 export const ROUTES = {
   // Public
   HOME: '/',
-  VERIFY_CERT: (credentialId: string) => `/verify/${credentialId}`,
+  VERIFY_CERT: (credentialId: string) => `/certificate/${credentialId}`,
 
   // Auth
   LOGIN: '/login',

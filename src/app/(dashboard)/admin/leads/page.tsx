@@ -22,10 +22,6 @@ interface EbookLead {
 }
 interface Filters { search?: string; page: number; limit: number }
 
-let _cachedLeads: EbookLead[] = []
-let _cachedPagination: any = null
-let _leadsHasLoaded = false
-
 export default function AdminLeadsPage() {
   const [filters, setFilters] = useState<Filters>({ page: 1, limit: 25 })
   const [search, setSearch] = useState('')
@@ -37,14 +33,8 @@ export default function AdminLeadsPage() {
     staleTime: 2 * 60 * 1000,
   })
 
-  if (data?.items !== undefined) {
-    _cachedLeads = data.items
-    _cachedPagination = data.pagination
-    _leadsHasLoaded = true
-  }
-
-  const items: EbookLead[] = _cachedLeads
-  const pagination = _cachedPagination
+  const items: EbookLead[] = data?.items ?? []
+  const pagination = data?.pagination
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -106,7 +96,7 @@ export default function AdminLeadsPage() {
       {/* Table */}
       <div style={{ minHeight: 400 }}>
         <AnimatePresence mode="wait">
-          {!_leadsHasLoaded && isLoading ? (
+          {!data && isLoading ? (
             <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
               <AdminTableSkeleton rows={10} cols={5} />
             </motion.div>

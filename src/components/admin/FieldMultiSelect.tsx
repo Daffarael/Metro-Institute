@@ -1,6 +1,6 @@
 'use client'
 
-import { useState, useRef, useEffect, useCallback } from 'react'
+import { useState, useRef, useEffect, useCallback, useId } from 'react'
 import { ChevronDown } from 'lucide-react'
 
 interface Option {
@@ -49,6 +49,8 @@ export default function FieldMultiSelect({
 
   const selectedOptions = options.filter(o => value.includes(o.value))
 
+  const listId = useId()
+
   return (
     <div ref={containerRef} style={{ position: 'relative', width: '100%' }}>
 
@@ -57,6 +59,7 @@ export default function FieldMultiSelect({
         type="button"
         role="combobox"
         aria-expanded={open}
+        aria-controls={listId}
         className="no-anim"
         onClick={() => setOpen(o => !o)}
         style={{

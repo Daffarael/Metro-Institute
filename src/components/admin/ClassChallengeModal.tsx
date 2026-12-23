@@ -462,7 +462,7 @@ export default function ClassChallengeModal({
             </div>
           ) : filteredChallenges.length === 0 ? (
             <div style={{ textAlign: 'center', padding: '30px 0', color: 'var(--color-text-tertiary, #64748b)', fontSize: '13px' }}>
-              Tidak ada challenge yang cocok dengan pencarian "{search}".
+              Tidak ada challenge yang cocok dengan pencarian &quot;{search}&quot;.
             </div>
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>

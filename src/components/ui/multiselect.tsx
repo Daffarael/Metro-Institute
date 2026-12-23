@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client"
 
 import { Command as CommandPrimitive, useCommandState } from "cmdk"
@@ -434,7 +433,7 @@ const MultipleSelector = React.forwardRef<
       }
       // Using default filter in `cmdk`. We don&lsquo;t have to provide it.
       return undefined
-    }, [creatable, commandProps?.filter])
+    }, [creatable, commandProps])
 
     return (
       <Command

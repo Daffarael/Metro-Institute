@@ -33,9 +33,6 @@ const XP_REASON_LABELS: Record<string, { label: string; desc: string }> = {
   BADGE_UPGRADE:        { label: 'Naik Badge', desc: 'XP bonus saat badge meningkat ke level berikutnya.' },
 }
 
-let _cachedConfigs: XpConfig[] = []
-let _configsHasLoaded = false
-
 export default function AdminXpSettingsPage() {
   const qc = useQueryClient()
   const [localValues, setLocalValues] = useState<Record<string, number>>({})
@@ -57,14 +54,9 @@ export default function AdminXpSettingsPage() {
     }
   }, [configs])
 
-  if (configs !== undefined) {
-    _cachedConfigs = configs
-    _configsHasLoaded = true
-  }
-
   const saveMutation = useMutation({
     mutationFn: () => api.patch('/admin/xp-config', {
-      configs: (_cachedConfigs ?? []).map(c => ({
+      configs: (configs ?? []).map(c => ({
         reason: c.reason,
         amount: localValues[c.reason] ?? c.amount,
         isActive: localActive[c.reason] ?? c.isActive,

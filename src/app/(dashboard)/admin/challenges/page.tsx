@@ -412,10 +412,6 @@ return (
   )
 }
 
-let _cachedChallenges: Challenge[] = []
-let _cachedPagination: any = null
-let _challengeHasLoaded = false
-
 // ─── Page ──────────────────────────────────────────────────
 export default function AdminChallengesPage() {
   const [filters, setFilters] = useState<Filters>({ page: 1, limit: 10 })
@@ -430,14 +426,8 @@ export default function AdminChallengesPage() {
     staleTime: 2 * 60 * 1000,
   })
 
-  if (data?.items !== undefined) {
-    _cachedChallenges = data.items
-    _cachedPagination = data.pagination
-    _challengeHasLoaded = true
-  }
-
-  const items: Challenge[] = _cachedChallenges
-  const pagination = _cachedPagination
+  const items: Challenge[] = data?.items ?? []
+  const pagination = data?.pagination
 
   useEffect(() => {
     const t = setTimeout(() => {
@@ -517,7 +507,7 @@ export default function AdminChallengesPage() {
 
       {/* Table */}
       <AnimatePresence mode="wait">
-        {!_challengeHasLoaded && isLoading ? (
+        {!data && isLoading ? (
           <motion.div key="loading" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
             <AdminTableSkeleton rows={8} cols={7} />
           </motion.div>

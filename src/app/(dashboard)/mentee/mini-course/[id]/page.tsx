@@ -628,6 +628,8 @@ export default function CourseDetailPage() {
 
                 <motion.button
 
+                  aria-label="Bagikan tautan kursus"
+
                   whileHover={{ scale: 1.05, backgroundColor: 'var(--color-surface)' }}
 
                   whileTap={{ scale: 0.95 }}

@@ -1,4 +1,3 @@
-// @ts-nocheck
 "use client";
 
 import { isValidElement, useLayoutEffect, useRef, useState, useEffect } from 'react';
@@ -39,17 +38,54 @@ const DEFAULT_ITEMS = [
 const PAD = 6;
 const MARK = 16;
 
-const renderIcon = (Icon) => {
+interface BranchedMenuLeafItem {
+  value: string;
+  label: string;
+  icon?: React.ComponentType<{ size?: number; strokeWidth?: number }> | React.ReactElement | any;
+  children?: BranchedMenuLeafItem[];
+}
+
+interface BranchedMenuGroupItem {
+  value?: string;
+  label: string;
+  icon?: React.ComponentType<{ size?: number; strokeWidth?: number }> | React.ReactElement | any;
+  children?: BranchedMenuLeafItem[];
+}
+
+type BranchedMenuItem = BranchedMenuGroupItem;
+
+interface BranchedMenuProps {
+  items?: BranchedMenuItem[];
+  defaultOpen?: number | number[];
+  defaultActive?: string;
+  onSelect?: (value: string, item: BranchedMenuItem) => void;
+  onToggle?: (index: number, isOpen: boolean) => void;
+  color?: string;
+  accentColor?: string;
+  lineColor?: string;
+  width?: number;
+  rowHeight?: number;
+  indent?: number;
+  trunk?: number;
+  radius?: number;
+  lineWidth?: number;
+  fontSize?: number;
+  drawDuration?: number;
+  foldDuration?: number;
+  className?: string;
+}
+
+const renderIcon = (Icon: any) => {
   if (isValidElement(Icon)) return Icon;
-  if (typeof Icon === 'function' || (typeof Icon === 'object' && '$$typeof' in Icon)) {
+  if (typeof Icon === 'function' || (typeof Icon === 'object' && Icon !== null && '$$typeof' in Icon)) {
     return <Icon size={16} strokeWidth={1.8} />;
   }
   return <HugeiconsIcon icon={Icon} size={16} strokeWidth={1.8} />;
 };
-const toSet = open => new Set(Array.isArray(open) ? open : open >= 0 ? [open] : []);
+const toSet = (open: number | number[]) => new Set(Array.isArray(open) ? open : open >= 0 ? [open] : []);
 
 export default function BranchedMenu({
-  items = DEFAULT_ITEMS,
+  items = DEFAULT_ITEMS as BranchedMenuItem[],
   defaultOpen = 0,
   defaultActive = '',
   onSelect,
@@ -67,9 +103,9 @@ export default function BranchedMenu({
   drawDuration = 400,
   foldDuration = 300,
   className = ''
-}) {
-  const [open, setOpen] = useState(() => toSet(defaultOpen));
-  const [active, setActive] = useState(() => {
+}: BranchedMenuProps) {
+  const [open, setOpen] = useState<Set<number>>(() => toSet(defaultOpen));
+  const [active, setActive] = useState<string>(() => {
     if (defaultActive) return defaultActive;
     const first = items.find((it, i) => it.children && toSet(defaultOpen).has(i));
     return first?.children?.[0]?.value ?? '';
@@ -81,23 +117,23 @@ export default function BranchedMenu({
     }
   }, [defaultActive]);
 
-  const [hoveredValue, setHoveredValue] = useState(null);
-  const navRef = useRef(null);
-  const heads = useRef([]);
-  const markerRef = useRef(null);
-  const latest = useRef({});
+  const [hoveredValue, setHoveredValue] = useState<string | null>(null);
+  const navRef = useRef<HTMLElement | null>(null);
+  const heads = useRef<(HTMLButtonElement | null)[]>([]);
+  const markerRef = useRef<HTMLSpanElement | null>(null);
+  const latest = useRef<{ onSelect?: (value: string, item: BranchedMenuItem) => void; onToggle?: (index: number, isOpen: boolean) => void }>({});
   latest.current = { onSelect, onToggle };
 
   const activeSection = items.findIndex(it => it.children?.some(kid => kid.value === active) || (it.value && it.value === active));
   const markerShown = activeSection >= 0 && (items[activeSection]?.children ? open.has(activeSection) : true);
   useLayoutEffect(() => {
-    const place = glide => {
+    const place = (glide: boolean) => {
       const m = markerRef.current;
       const el = heads.current[activeSection];
       if (!m) return;
       const on = markerShown && el;
       if (!glide) m.style.transition = 'none';
-      if (on) m.style.top = `${el.offsetTop + (el.offsetHeight - MARK) / 2}px`;
+      if (on && el) m.style.top = `${el.offsetTop + (el.offsetHeight - MARK) / 2}px`;
       m.toggleAttribute('data-on', Boolean(on));
       if (!glide) {
         void m.offsetHeight;
@@ -117,11 +153,11 @@ export default function BranchedMenu({
     return () => ro.disconnect();
   }, [activeSection, markerShown, items, fontSize, rowHeight]);
 
-  const select = (value, item) => {
+  const select = (value: string, item: BranchedMenuItem) => {
     setActive(value);
     latest.current.onSelect?.(value, item);
   };
-  const toggle = i => {
+  const toggle = (i: number) => {
     setOpen(prev => {
       const next = new Set(prev);
       const isOpen = !next.has(i);
@@ -134,14 +170,15 @@ export default function BranchedMenu({
 
   const r = Math.min(radius, rowHeight / 2 - 2);
   const endX = indent - 8;
-  const rowY = k => PAD + k * rowHeight + rowHeight / 2;
-  const branch = k => `M ${trunk} ${rowY(k) - r} A ${r} ${r} 0 0 0 ${trunk + r} ${rowY(k)} H ${endX}`;
-  const reach = k => `M ${trunk} 0 V ${rowY(k) - r} A ${r} ${r} 0 0 0 ${trunk + r} ${rowY(k)} H ${endX}`;
-  const length = k => rowY(k) - r + (Math.PI * r) / 2 + (endX - trunk - r);
+  const rowY = (k: number) => PAD + k * rowHeight + rowHeight / 2;
+  const branch = (k: number) => `M ${trunk} ${rowY(k) - r} A ${r} ${r} 0 0 0 ${trunk + r} ${rowY(k)} H ${endX}`;
+  const reach = (k: number) => `M ${trunk} 0 V ${rowY(k) - r} A ${r} ${r} 0 0 0 ${trunk + r} ${rowY(k)} H ${endX}`;
+  const length = (k: number) => rowY(k) - r + (Math.PI * r) / 2 + (endX - trunk - r);
 
   return (
     <nav
       ref={navRef}
+      aria-label="Navigasi Dashboard"
       className={`branched-menu${className ? ` ${className}` : ''}`}
       style={{
         '--bm-w': `${width}px`,
@@ -154,7 +191,7 @@ export default function BranchedMenu({
         '--bm-line-w': lineWidth,
         '--bm-draw': `${drawDuration}ms`,
         '--bm-fold': `${foldDuration}ms`
-      }}
+      } as React.CSSProperties}
     >
       <span ref={markerRef} className="branched-menu__marker" aria-hidden="true" />
       {items.map((item, i) => {
@@ -166,7 +203,7 @@ export default function BranchedMenu({
         const bodyH = kids ? PAD * 2 + kids.length * rowHeight : 0;
 
         if (!kids) {
-          const isHovered = hoveredValue === item.value;
+          const isHovered = hoveredValue === leafValue;
           return (
             <div key={item.value ?? item.label} className="branched-menu__section" style={{ marginBottom: 8 }}>
               <button
@@ -180,7 +217,7 @@ export default function BranchedMenu({
                 aria-current={leafActive ? 'true' : undefined}
                 data-active={leafActive ? '' : undefined}
                 onClick={() => select(leafValue, item)}
-                onMouseEnter={() => setHoveredValue(item.value)}
+                onMouseEnter={() => setHoveredValue(leafValue)}
                 onMouseLeave={() => setHoveredValue(null)}
               >
                 {isHovered && !leafActive && (
