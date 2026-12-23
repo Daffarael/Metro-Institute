@@ -2,10 +2,11 @@
 
 import { useState } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { X, Tag, Check, AlertCircle, Sparkles, ArrowRight, Loader2 } from 'lucide-react'
+import { X, Tag, Check, AlertCircle, Sparkles, ArrowRight } from 'lucide-react'
 import api from '@/lib/axios'
 import { formatRupiah } from '@/lib/utils'
 import { toast } from 'sonner'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 export interface CheckoutModalProps {
   isOpen: boolean
@@ -368,7 +369,7 @@ export default function CheckoutModal({
                       >
                         {isValidating ? (
                           <>
-                            <Loader2 size={14} className="animate-spin" /> Cek...
+                            <MorphingInfinity className="size-4 text-current" /> Cek...
                           </>
                         ) : (
                           'Terapkan'
@@ -610,7 +611,7 @@ export default function CheckoutModal({
               >
                 {isSubmitting ? (
                   <>
-                    <Loader2 size={16} className="animate-spin" /> Memproses...
+                    <MorphingInfinity className="size-4 text-current" /> Memproses...
                   </>
                 ) : isFree ? (
                   <>

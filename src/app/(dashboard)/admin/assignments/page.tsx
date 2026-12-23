@@ -5,6 +5,7 @@ import api from '@/lib/axios'
 import { useState } from 'react'
 import { toast } from 'sonner'
 import { FileText, ExternalLink, CheckCircle } from 'lucide-react'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 export default function AdminAssignmentDesk() {
   const [selectedAssignment, setSelectedAssignment] = useState<any>(null)
@@ -28,7 +29,7 @@ export default function AdminAssignmentDesk() {
     }
   })
 
-  if (isLoading) return <div style={{ padding: 40 }}>Memuat data tugas...</div>
+  if (isLoading) return <LoadingScreen fullScreen={false} label="Memuat data tugas..." />
 
   return (
     <div style={{ padding: 'var(--space-6)' }}>

@@ -6,6 +6,7 @@ import Link from 'next/link'
 import api from '@/lib/axios'
 import { useQuery } from '@tanstack/react-query'
 import { ROUTES } from '@/lib/utils'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 interface TxData {
   id: string; orderId: string; title: string; amount: number; status: string
@@ -79,7 +80,7 @@ function CheckoutFailedContent() {
 export default function CheckoutFailedPage() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg)' }}>
-      <Suspense fallback={<div className="auth-card" style={{ textAlign: 'center', maxWidth: 440 }}>Memuat...</div>}>
+      <Suspense fallback={<div className="auth-card" style={{ maxWidth: 440 }}><LoadingScreen fullScreen={false} label="Memuat..." /></div>}>
         <CheckoutFailedContent />
       </Suspense>
     </div>

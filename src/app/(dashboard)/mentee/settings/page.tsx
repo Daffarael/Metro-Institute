@@ -2,7 +2,8 @@
 
 import { useState, useRef } from 'react'
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query'
-import { User, Mail, Phone, FileText, Building2, Upload, Save, Lock, Eye, EyeOff, Loader2, Camera } from 'lucide-react'
+import { User, Mail, Phone, FileText, Building2, Upload, Save, Lock, Eye, EyeOff, Camera } from 'lucide-react'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
@@ -237,11 +238,18 @@ export default function SettingsPage() {
               <motion.button
                 whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }}
                 type="submit"
-                className={`btn btn-primary ${isSavingProfile ? 'btn-loading' : ''}`}
+                className="btn btn-primary"
                 disabled={isSavingProfile}
                 style={{ alignSelf: 'flex-start', padding: '10px 24px', fontWeight: 600 }}
               >
-                {isSavingProfile ? 'Menyimpan...' : 'Simpan Perubahan'}
+                {isSavingProfile ? (
+                  <span className="inline-flex items-center gap-2">
+                    <MorphingInfinity className="size-4 text-current" />
+                    Menyimpan...
+                  </span>
+                ) : (
+                  'Simpan Perubahan'
+                )}
               </motion.button>
             </form>
           </div>
@@ -298,10 +306,17 @@ export default function SettingsPage() {
             <motion.button 
               whileHover={{ scale: 1.02 }} whileTap={{ scale: 0.98 }} 
               type="submit" disabled={isSavingPassword} 
-              className={`btn btn-primary ${isSavingPassword ? 'btn-loading' : ''}`} 
+              className="btn btn-primary" 
               style={{ alignSelf: 'flex-start', padding: '10px 24px', fontWeight: 600 }}
             >
-              {isSavingPassword ? 'Menyimpan...' : 'Ubah Password'}
+              {isSavingPassword ? (
+                <span className="inline-flex items-center gap-2">
+                  <MorphingInfinity className="size-4 text-current" />
+                  Menyimpan...
+                </span>
+              ) : (
+                'Ubah Password'
+              )}
             </motion.button>
           </form>
         </div>

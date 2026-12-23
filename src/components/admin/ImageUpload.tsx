@@ -1,9 +1,10 @@
 'use client'
 
 import React, { useRef, useState } from 'react'
-import { Upload, X, Loader2, Image as ImageIcon } from 'lucide-react'
+import { Upload, X, Image as ImageIcon } from 'lucide-react'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 interface ImageUploadProps {
   value?: string | null
@@ -122,7 +123,7 @@ export default function ImageUpload({ value, onChange }: ImageUploadProps) {
         >
           {isUploading ? (
             <>
-              <Loader2 size={24} className="animate-spin" style={{ color: 'var(--color-primary)' }} />
+              <MorphingInfinity className="size-7" />
               <span style={{ fontSize: 13, color: 'var(--color-text-secondary)', fontWeight: 500 }}>Mengunggah...</span>
             </>
           ) : (

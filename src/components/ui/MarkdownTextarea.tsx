@@ -16,13 +16,13 @@ import {
   Search,
   X,
   Upload,
-  Loader2,
   Check,
   Link as LinkIcon,
   Terminal,
   FileCode2
 } from 'lucide-react'
 import { motion } from 'motion/react'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { toast } from 'sonner'
 import katex from 'katex'
 import api from '@/lib/axios'
@@ -1303,7 +1303,7 @@ export const MarkdownTextarea = forwardRef<HTMLTextAreaElement, MarkdownTextarea
                       >
                         {isUploadingImage ? (
                           <>
-                            <Loader2 size={22} className="animate-spin" color="var(--color-primary, #018556)" />
+                            <MorphingInfinity className="size-7" />
                             <span style={{ fontSize: '12.5px', color: '#64748b', fontWeight: 600 }}>Mengunggah...</span>
                           </>
                         ) : (

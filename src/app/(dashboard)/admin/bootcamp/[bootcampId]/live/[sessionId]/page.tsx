@@ -5,6 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useQuery } from '@tanstack/react-query'
 import api from '@/lib/axios'
 import { useState, useEffect } from 'react'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 export default function AdminLiveRoomPage() {
   const params = useParams<{ bootcampId: string; sessionId: string }>()
@@ -21,7 +22,7 @@ export default function AdminLiveRoomPage() {
   })
 
   if (isLoading) {
-    return <div style={{ display: 'flex', justifyContent: 'center', alignItems: 'center', height: '80vh' }}>Memuat Live Room...</div>
+    return <LoadingScreen fullScreen={false} label="Memuat Live Room..." />
   }
 
   if (!session) {

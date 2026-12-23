@@ -17,6 +17,7 @@ import AdminTableSkeleton from '@/components/admin/AdminTableSkeleton'
 import AdminEmptyState from '@/components/admin/AdminEmptyState'
 import AdminPagination from '@/components/admin/AdminPagination'
 import CleanCombobox from '@/components/admin/CleanCombobox'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { toast } from 'sonner'
 import * as xlsx from 'xlsx'
 
@@ -122,7 +123,7 @@ export default function AdminTransactionsPage() {
             disabled={downloading} 
             style={{ display: 'flex', alignItems: 'center', gap: 6, padding: '9px 16px', borderRadius: 'var(--radius-md)', background: 'var(--color-surface)', border: '1px solid var(--color-border)', color: 'var(--color-text-primary)', fontSize: 'var(--text-sm)', fontWeight: 600, cursor: downloading ? 'not-allowed' : 'pointer', opacity: downloading ? 0.7 : 1, boxShadow: '0 1px 2px rgba(0,0,0,0.02)' }}
           >
-            <Download size={15} /> {downloading ? 'Memproses...' : 'Export Excel'}
+            {downloading ? <><MorphingInfinity className="size-4" /> Memproses...</> : <><Download size={15} /> Export Excel</>}
           </button>
         }
       />

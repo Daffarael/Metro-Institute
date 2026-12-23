@@ -5,6 +5,7 @@ import { useRouter, useSearchParams } from 'next/navigation'
 import { motion } from 'framer-motion'
 import { XCircle, ChevronLeft, RotateCcw } from 'lucide-react'
 import { ROUTES } from '@/lib/utils'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 function CheckoutFailedContent() {
   const router = useRouter()
@@ -113,7 +114,7 @@ function CheckoutFailedContent() {
 
 export default function CheckoutFailedPage() {
   return (
-    <Suspense fallback={<div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>Memuat...</div>}>
+    <Suspense fallback={<LoadingScreen fullScreen={false} label="Memuat..." className="min-h-[80vh]" />}>
       <CheckoutFailedContent />
     </Suspense>
   )

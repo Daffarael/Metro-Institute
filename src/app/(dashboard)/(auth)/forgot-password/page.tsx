@@ -8,6 +8,7 @@ import Link from 'next/link'
 import { Mail, ArrowLeft, CheckCircle2 } from 'lucide-react'
 import api from '@/lib/axios'
 import { ROUTES } from '@/lib/utils'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 const schema = z.object({
   email: z.string().email('Email tidak valid'),
@@ -79,8 +80,15 @@ export default function ForgotPasswordPage() {
             {errors.email && <span className="form-error">{errors.email.message}</span>}
           </div>
 
-          <button type="submit" disabled={isSubmitting} className={`btn btn-primary ${isSubmitting ? 'btn-loading' : ''}`}>
-            {!isSubmitting && 'Kirim Link Reset Password'}
+          <button type="submit" disabled={isSubmitting} className="btn btn-primary">
+            {isSubmitting ? (
+              <span className="inline-flex items-center justify-center gap-2">
+                <MorphingInfinity className="size-4 text-current" />
+                Mengirim...
+              </span>
+            ) : (
+              'Kirim Link Reset Password'
+            )}
           </button>
         </form>
 

@@ -9,14 +9,14 @@ import { motion } from 'motion/react'
 import Link from 'next/link'
 import {
   ChevronLeft, ChevronRight, CheckCircle2, PlayCircle, FileText,
-  MessageSquare, BookOpen, StickyNote, ChevronDown, Loader2,
+  MessageSquare, BookOpen, StickyNote, ChevronDown,
   Send, Plus, Clock, Zap, Upload, Download, Award, HelpCircle, FileEdit, RotateCcw,
   Video, ExternalLink, Calendar, Lock, AlertCircle
 } from 'lucide-react'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { ROUTES, formatDuration, formatDate } from '@/lib/utils'
-import { LoadingScreen } from '@/components/ui/morphing-infinity'
+import { LoadingScreen, MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { CardTabs } from '@/components/ui/AnimatedTabs'
 import CourseVideoPlayer from '@/components/CourseVideoPlayer'
 import LiveJoinConfirmModal from '@/components/mentee/LiveJoinConfirmModal'
@@ -806,7 +806,7 @@ export default function BootcampLearningPlayerPage() {
                       >
                         {isUploadingAssignmentFile ? (
                           <>
-                            <Loader2 size={15} className="animate-spin" /> Mengunggah File...
+                            <MorphingInfinity className="size-4 text-current" /> Mengunggah File...
                           </>
                         ) : (
                           <>
@@ -1156,7 +1156,7 @@ export default function BootcampLearningPlayerPage() {
                             }}
                           >
                             {completeMutation.isPending ? (
-                              <Loader2 size={16} className="animate-spin" />
+                              <MorphingInfinity className="size-4 text-current" />
                             ) : (
                               <>
                                 <CheckCircle2 size={16} /> Tandai Selesai
@@ -1225,7 +1225,7 @@ export default function BootcampLearningPlayerPage() {
                             }}
                           >
                             {completeMutation.isPending ? (
-                              <Loader2 size={16} className="animate-spin" />
+                              <MorphingInfinity className="size-4 text-current" />
                             ) : (
                               <>
                                 <CheckCircle2 size={16} /> Selesaikan Modul
@@ -1271,7 +1271,7 @@ export default function BootcampLearningPlayerPage() {
                             }}
                           >
                             {completeMutation.isPending ? (
-                              <Loader2 size={16} className="animate-spin" />
+                              <MorphingInfinity className="size-4 text-current" />
                             ) : (
                               <>
                                 <CheckCircle2 size={16} /> Tandai Selesai
@@ -1322,7 +1322,7 @@ export default function BootcampLearningPlayerPage() {
                           }}
                         >
                           {completeMutation.isPending ? (
-                            <Loader2 size={16} className="animate-spin" />
+                            <MorphingInfinity className="size-4 text-current" />
                           ) : (
                             <>
                               <CheckCircle2 size={16} /> Tandai Selesai
@@ -1417,7 +1417,7 @@ export default function BootcampLearningPlayerPage() {
                             }}
                           >
                             {completeMutation.isPending ? (
-                              <Loader2 size={16} className="animate-spin" />
+                              <MorphingInfinity className="size-4 text-current" />
                             ) : (
                               'Selesaikan Modul'
                             )}

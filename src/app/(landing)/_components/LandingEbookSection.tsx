@@ -10,6 +10,7 @@ import { X, Download, Phone, Mail, User } from 'lucide-react'
 import api from '@/lib/axios'
 import { DiamondPattern } from '@/components/ui/diamond-pattern'
 import { PopButton } from '@/components/ui/PopButton'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 interface LandingEbookSectionProps {
   config: Record<string, string>
@@ -314,7 +315,7 @@ export default function LandingEbookSection({ config }: LandingEbookSectionProps
                   >
                     {isSubmitting ? (
                       <span className="flex items-center gap-2">
-                        <svg className="animate-spin h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24"><circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle><path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
+                        <MorphingInfinity className="size-4 text-current" />
                         Memproses...
                       </span>
                     ) : (

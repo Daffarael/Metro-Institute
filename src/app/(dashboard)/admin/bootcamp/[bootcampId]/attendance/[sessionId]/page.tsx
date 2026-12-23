@@ -7,12 +7,13 @@ import Link from 'next/link'
 import {
   Users, CheckCircle2, Clock, Search,
   Filter, ArrowLeft, RefreshCw, Edit3, X, Video, AlertCircle,
-  ExternalLink, Upload, FileText, Loader2, FileSpreadsheet
+  ExternalLink, Upload, FileText, FileSpreadsheet
 } from 'lucide-react'
 import api from '@/lib/axios'
 import AdminPageHeader from '@/components/admin/AdminPageHeader'
 import AdminTableSkeleton from '@/components/admin/AdminTableSkeleton'
 import AdminEmptyState from '@/components/admin/AdminEmptyState'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { toast } from 'sonner'
 
 interface Attendee {
@@ -874,7 +875,7 @@ export default function SessionAttendancePage() {
                 >
                   {syncCsvMutation.isPending ? (
                     <>
-                      <Loader2 size={14} className="animate-spin" /> Memproses Presensi...
+                      <MorphingInfinity className="size-4 text-current" /> Memproses Presensi...
                     </>
                   ) : (
                     'Proses & Sinkronkan Presensi'

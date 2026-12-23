@@ -7,6 +7,7 @@ import api from '@/lib/axios'
 import AdminPageHeader from '@/components/admin/AdminPageHeader'
 import AdminTableSkeleton from '@/components/admin/AdminTableSkeleton'
 import CleanCombobox from '@/components/admin/CleanCombobox'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { toast } from 'sonner'
 import {
   Globe, Image, Type, BarChart2, BookOpen, Phone, Eye, Layout,
@@ -217,7 +218,7 @@ function ImageField({ fieldKey, value, onChange }: { fieldKey: string; value: st
         <input id={`img-${fieldKey}`} type="file" accept="image/*" style={{ display: 'none' }}
           onChange={async e => { const f = e.target.files?.[0]; if (f) { await upload(f); e.target.value = '' } }} />
         {uploading
-          ? <div style={{ width: 22, height: 22, border: '2.5px solid var(--color-primary)', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />
+          ? <MorphingInfinity className="size-7" />
           : <svg width="22" height="22" fill="none" stroke="var(--color-text-tertiary)" strokeWidth="1.5" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5m-13.5-9L12 3m0 0l4.5 4.5M12 3v13.5" /></svg>
         }
         <span style={{ fontSize: 12, color: 'var(--color-text-secondary)', fontWeight: 500 }}>
@@ -409,7 +410,7 @@ export default function AdminHomepageManagerPage() {
             }}
           >
             {saveAll.isPending
-              ? <><div style={{ width: 14, height: 14, border: '2px solid #fff', borderTopColor: 'transparent', borderRadius: '50%', animation: 'spin 0.8s linear infinite' }} />Menyimpan...</>
+              ? <><MorphingInfinity className="size-4 text-current" />Menyimpan...</>
               : <><Save size={14} />Simpan Perubahan</>
             }
           </button>

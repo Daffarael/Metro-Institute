@@ -2,12 +2,12 @@
 
 import * as React from "react"
 import { useSearchParams, useRouter } from 'next/navigation'
-import { CheckCircle, RefreshCw } from "lucide-react"
+import { CheckCircle } from "lucide-react"
 import { motion, AnimatePresence } from "motion/react"
 import api from '@/lib/axios'
 import { ROUTES } from '@/lib/utils'
 import { toast } from 'sonner'
-import { LoadingScreen } from '@/components/ui/morphing-infinity'
+import { LoadingScreen, MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 import { Button } from "@/components/ui/button"
 import {
@@ -113,7 +113,7 @@ function VerifyEmailContent() {
               >
                 {isLoading ? (
                   <div className="text-slate-500 flex items-center justify-center space-x-2 font-medium">
-                    <RefreshCw className="h-4 w-4 animate-spin" />
+                    <MorphingInfinity className="size-5" />
                     <span>Memverifikasi kode...</span>
                   </div>
                 ) : (

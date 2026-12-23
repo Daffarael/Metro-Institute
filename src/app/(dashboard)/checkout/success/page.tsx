@@ -2,8 +2,9 @@
 
 import { useEffect, useState, Suspense } from 'react'
 import { useSearchParams, useRouter } from 'next/navigation'
-import { CheckCircle2, Loader2 } from 'lucide-react'
+import { CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
+import { LoadingScreen, MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { useQuery } from '@tanstack/react-query'
 import api from '@/lib/axios'
 import { formatRupiah } from '@/lib/utils'
@@ -54,7 +55,7 @@ function CheckoutSuccessContent() {
     <div className="auth-card" style={{ textAlign: 'center', maxWidth: 440 }}>
       {isLoading || tx?.status === 'PENDING' ? (
         <>
-          <Loader2 size={48} color="var(--color-primary)" style={{ margin: '0 auto var(--space-5)', animation: 'spin 1s linear infinite' }} />
+          <MorphingInfinity className="size-12 mx-auto mb-5" />
           <h1 style={{ fontSize: 'var(--text-xl)', fontWeight: 800, marginBottom: 'var(--space-3)' }}>
             Memproses Pembayaran...
           </h1>
@@ -116,7 +117,7 @@ function CheckoutSuccessContent() {
 export default function CheckoutSuccessPage() {
   return (
     <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'var(--color-bg)' }}>
-      <Suspense fallback={<div className="auth-card" style={{ textAlign: 'center', maxWidth: 440 }}>Memuat data pesanan...</div>}>
+      <Suspense fallback={<div className="auth-card" style={{ maxWidth: 440 }}><LoadingScreen fullScreen={false} label="Memuat data pesanan..." /></div>}>
         <CheckoutSuccessContent />
       </Suspense>
     </div>

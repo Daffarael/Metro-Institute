@@ -7,7 +7,7 @@ import { motion } from 'motion/react'
 import Link from 'next/link'
 import {
   ChevronLeft, ChevronRight, CheckCircle2, PlayCircle, FileText,
-  MessageSquare, BookOpen, StickyNote, ChevronDown, Loader2,
+  MessageSquare, BookOpen, StickyNote, ChevronDown,
   Send, Plus, Clock, Zap, Upload, Download, Award, HelpCircle, FileEdit, RotateCcw,
   Lock, ExternalLink
 } from 'lucide-react'
@@ -16,6 +16,7 @@ import dynamic from 'next/dynamic'
 import api from '@/lib/axios'
 import { ROUTES, formatDuration } from '@/lib/utils'
 import { CardTabs } from '@/components/ui/AnimatedTabs'
+import { LoadingScreen, MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 import CourseVideoPlayer from '@/components/CourseVideoPlayer'
 import MarkdownText from '@/components/ui/MarkdownText'
@@ -187,11 +188,7 @@ export default function CourseLearningPlayerPage() {
   }
 
   if (isLoading || !data) {
-    return (
-      <div style={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <Loader2 size={32} className="animate-spin" color="var(--color-primary)" />
-      </div>
-    )
+    return <LoadingScreen label="Memuat materi..." />
   }
 
   const { course, chapters, currentSession, prevSessionId, nextSessionId } = data
@@ -557,7 +554,7 @@ export default function CourseLearningPlayerPage() {
                         }}
                       >
                         {completeMutation.isPending ? (
-                          <Loader2 size={16} className="animate-spin" />
+                          <MorphingInfinity className="size-4 text-current" />
                         ) : (
                           <>
                             <CheckCircle2 size={16} /> Tandai Selesai
@@ -626,7 +623,7 @@ export default function CourseLearningPlayerPage() {
                         }}
                       >
                         {completeMutation.isPending ? (
-                          <Loader2 size={16} className="animate-spin" />
+                          <MorphingInfinity className="size-4 text-current" />
                         ) : (
                           <>
                             <CheckCircle2 size={16} /> Selesaikan Modul
@@ -671,7 +668,7 @@ export default function CourseLearningPlayerPage() {
                       }}
                     >
                       {completeMutation.isPending ? (
-                        <Loader2 size={16} className="animate-spin" />
+                        <MorphingInfinity className="size-4 text-current" />
                       ) : (
                         <>
                           <CheckCircle2 size={16} /> Tandai Selesai
@@ -764,7 +761,7 @@ export default function CourseLearningPlayerPage() {
                             }}
                           >
                             {completeMutation.isPending ? (
-                              <Loader2 size={16} className="animate-spin" />
+                              <MorphingInfinity className="size-4 text-current" />
                             ) : (
                               'Selesaikan Modul'
                             )}

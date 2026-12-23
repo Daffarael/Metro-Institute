@@ -5,7 +5,7 @@ import { useParams, useRouter } from 'next/navigation'
 import { useQuery } from '@tanstack/react-query'
 import { ROUTES } from '@/lib/utils'
 import api from '@/lib/axios'
-import { Loader2 } from 'lucide-react'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 export default function LearnBootcampRedirectPage() {
   const { id } = useParams<{ id: string }>()
@@ -41,10 +41,5 @@ export default function LearnBootcampRedirectPage() {
     return null
   }
 
-  return (
-    <div style={{ minHeight: '80vh', display: 'flex', alignItems: 'center', justifyContent: 'center', flexDirection: 'column', gap: 16 }}>
-      <Loader2 size={32} className="animate-spin" color="var(--color-primary)" />
-      <p style={{ color: 'var(--color-text-secondary)', fontSize: '14px' }}>Mempersiapkan kelas bootcamp Anda...</p>
-    </div>
-  )
+  return <LoadingScreen fullScreen={false} label="Mempersiapkan kelas bootcamp Anda..." className="min-h-[80vh]" />
 }

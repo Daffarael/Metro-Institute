@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from 'react'
 import { toast } from 'sonner'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 interface CourseVideoPlayerProps {
   url: string
@@ -106,7 +107,7 @@ export default function CourseVideoPlayer({
   if (!mounted) {
     return (
       <div style={{ width: '100%', height: '100%', background: '#000', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <div style={{ width: 36, height: 36, borderRadius: '50%', border: '3px solid rgba(255,255,255,0.1)', borderTopColor: 'var(--color-primary)' }} className="animate-spin" />
+        <MorphingInfinity className="size-10" />
       </div>
     )
   }

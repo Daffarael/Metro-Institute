@@ -1,10 +1,11 @@
 'use client'
 
 import React, { useState, useRef, useCallback } from 'react'
-import { Upload, Link as LinkIcon, Film, Check, X, Loader2, Play, Trash2, Info } from 'lucide-react'
+import { Upload, Link as LinkIcon, Film, Check, X, Play, Trash2, Info } from 'lucide-react'
 import * as tus from 'tus-js-client'
 import api from '@/lib/axios'
 import { toast } from 'sonner'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 interface VideoInputWithUploadProps {
   value: string
@@ -349,7 +350,7 @@ export default function VideoInputWithUpload({ value, onChange }: VideoInputWith
             >
               {isUploading ? (
                 <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 8 }}>
-                  <Loader2 size={24} className="animate-spin" color="var(--color-primary)" />
+                  <MorphingInfinity className="size-7" />
                   <div>
                     <div style={{ fontSize: '13px', fontWeight: 600, color: '#18181b' }}>
                       Mengunggah video... {uploadProgress}%

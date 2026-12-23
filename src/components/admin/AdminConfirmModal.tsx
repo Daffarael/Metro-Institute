@@ -6,6 +6,7 @@
 import React, { useState, useEffect } from 'react'
 import { AlertTriangle, X } from 'lucide-react'
 import TearButton from '@/components/ui/TearButton'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 interface AdminConfirmModalProps {
   isOpen: boolean
@@ -270,7 +271,13 @@ export default function AdminConfirmModal({
                 minWidth: 90,
               }}
             >
-              {isLoading ? 'Memproses...' : confirmLabel}
+              {isLoading ? (
+                <span style={{ display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 6 }}>
+                  <MorphingInfinity className="size-4 text-current" /> Memproses...
+                </span>
+              ) : (
+                confirmLabel
+              )}
             </button>
           </div>
         )}

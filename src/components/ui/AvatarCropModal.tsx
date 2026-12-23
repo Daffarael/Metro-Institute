@@ -2,8 +2,8 @@
 
 import React, { useState, useRef, useEffect, useCallback } from 'react'
 import { motion, AnimatePresence } from 'motion/react'
-import { X, ZoomIn, ZoomOut, RotateCw, Move, Check, Loader2 } from 'lucide-react'
-
+import { X, ZoomIn, ZoomOut, RotateCw, Move, Check } from 'lucide-react'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 interface AvatarCropModalProps {
   imageSrc: string | null
   isOpen: boolean
@@ -518,7 +518,7 @@ export default function AvatarCropModal({
             >
               {isUploading ? (
                 <>
-                  <Loader2 size={15} className="animate-spin" />
+                  <MorphingInfinity className="size-4 text-current" />
                   Mengunggah...
                 </>
               ) : (

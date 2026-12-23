@@ -9,6 +9,7 @@ import Link from 'next/link'
 import { Lock, Eye, EyeOff, CheckCircle2, AlertCircle } from 'lucide-react'
 import api from '@/lib/axios'
 import { ROUTES } from '@/lib/utils'
+import { LoadingScreen, MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { toast } from 'sonner'
 
 const schema = z.object({
@@ -124,8 +125,15 @@ function ResetPasswordForm() {
           {errors.confirmPassword && <span className="form-error">{errors.confirmPassword.message}</span>}
         </div>
 
-        <button type="submit" disabled={isSubmitting} className={`btn btn-primary ${isSubmitting ? 'btn-loading' : ''}`}>
-          {!isSubmitting && 'Reset Password'}
+        <button type="submit" disabled={isSubmitting} className="btn btn-primary">
+          {isSubmitting ? (
+            <span className="inline-flex items-center justify-center gap-2">
+              <MorphingInfinity className="size-4 text-current" />
+              Memproses...
+            </span>
+          ) : (
+            'Reset Password'
+          )}
         </button>
       </form>
     </div>
@@ -135,7 +143,7 @@ function ResetPasswordForm() {
 export default function ResetPasswordPage() {
   return (
     <div className="auth-layout">
-      <Suspense fallback={<div className="auth-card" style={{ padding: 'var(--space-6)', textAlign: 'center' }}>Memuat...</div>}>
+      <Suspense fallback={<div className="auth-card" style={{ padding: 'var(--space-6)' }}><LoadingScreen fullScreen={false} label="Memuat..." /></div>}>
         <ResetPasswordForm />
       </Suspense>
     </div>

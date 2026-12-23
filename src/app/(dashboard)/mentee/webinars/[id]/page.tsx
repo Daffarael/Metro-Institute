@@ -23,6 +23,7 @@ import { ROUTES, formatDate, formatRupiah, ensureAbsoluteUrl } from '@/lib/utils
 import { toast } from 'sonner'
 
 import { useAuthStore } from '@/stores/auth.store'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 import { useUIStore } from '@/stores/ui.store'
 
@@ -842,7 +843,14 @@ export default function MenteeWebinarDetailPage() {
 
                 >
 
-                  {registerMutation.isPending ? 'Memproses...' : 'Daftar Sekarang'}
+                  {registerMutation.isPending ? (
+                    <span className="inline-flex items-center justify-center gap-2">
+                      <MorphingInfinity className="size-4 text-current" />
+                      Memproses...
+                    </span>
+                  ) : (
+                    'Daftar Sekarang'
+                  )}
 
                 </motion.button>
 

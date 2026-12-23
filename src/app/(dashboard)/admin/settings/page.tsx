@@ -7,7 +7,8 @@ import { useAuthStore } from '@/stores/auth.store'
 import { useForm } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
-import { Eye, EyeOff, Loader2 } from 'lucide-react'
+import { Eye, EyeOff } from 'lucide-react'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { useMutation } from '@tanstack/react-query'
 import api from '@/lib/axios'
 import AdminPageHeader from '@/components/admin/AdminPageHeader'
@@ -223,6 +224,7 @@ export default function AdminSettingsPage() {
               type="submit"
               disabled={profileMutation.isPending}
               style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '6px 14px', borderRadius: 6,
                 border: 'none',
                 background: 'var(--color-primary)', color: '#fff',
@@ -230,7 +232,7 @@ export default function AdminSettingsPage() {
                 opacity: profileMutation.isPending ? 0.7 : 1,
               }}
             >
-              {profileMutation.isPending ? 'Menyimpan...' : 'Simpan'}
+              {profileMutation.isPending ? <><MorphingInfinity className="size-4 text-current" /> Menyimpan...</> : 'Simpan'}
             </button>
           }
         >
@@ -291,13 +293,14 @@ export default function AdminSettingsPage() {
               type="submit"
               disabled={passMutation.isPending}
               style={{
+                display: 'inline-flex', alignItems: 'center', gap: 6,
                 padding: '6px 14px', borderRadius: 6, border: 'none',
                 background: 'var(--color-primary)', color: '#fff',
                 fontSize: 13, fontWeight: 500, cursor: 'pointer',
                 opacity: passMutation.isPending ? 0.7 : 1,
               }}
             >
-              {passMutation.isPending ? 'Menyimpan...' : 'Ubah Sandi'}
+              {passMutation.isPending ? <><MorphingInfinity className="size-4 text-current" /> Menyimpan...</> : 'Ubah Sandi'}
             </button>
           }
         >

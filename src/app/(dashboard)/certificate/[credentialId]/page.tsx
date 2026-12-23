@@ -2,7 +2,8 @@
 
 import { useQuery } from '@tanstack/react-query'
 import { api } from '@/lib/axios'
-import { Loader2, ArrowLeft, Download, AlertTriangle } from 'lucide-react'
+import { ArrowLeft, Download, AlertTriangle } from 'lucide-react'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 import { format } from 'date-fns'
 import { id } from 'date-fns/locale'
 import { useParams, useRouter } from 'next/navigation'
@@ -40,11 +41,7 @@ export default function DownloadCertificatePage() {
   })
 
   if (isLoading) {
-    return (
-      <main style={{ minHeight: '100dvh', display: 'flex', alignItems: 'center', justifyContent: 'center', background: '#f8fafc' }}>
-        <Loader2 size={32} className="animate-spin text-primary" />
-      </main>
-    )
+    return <LoadingScreen label="Memuat sertifikat..." className="bg-[#f8fafc]" />
   }
 
   if (error || !data) {
