@@ -20,6 +20,7 @@ import AdminPagination from '@/components/admin/AdminPagination'
 import AdminConfirmModal from '@/components/admin/AdminConfirmModal'
 import CleanCombobox from '@/components/admin/CleanCombobox'
 import MarkdownTextarea from '@/components/ui/MarkdownTextarea'
+import { MorphingInfinity } from '@/components/ui/morphing-infinity'
 import { toast } from 'sonner'
 
 // ─── Types (sesuai Prisma schema Challenge model) ──────────
@@ -39,28 +40,61 @@ const challengeSchema = z.object({
   type:        z.enum(['QUIZ', 'PROJECT'], { error: () => ({ message: 'Pilih tipe challenge' }) }),
   field:       z.enum(['UI_UX', 'FRONTEND', 'BACKEND', 'MOBILE'], { error: () => ({ message: 'Pilih bidang' }) }),
   level:       z.enum(['BEGINNER', 'ELEMENTARY', 'INTERMEDIATE', 'ADVANCED'], { error: () => ({ message: 'Pilih level challenge' }) }),
-  maxScore:    z.number().min(1).max(1000),
+  maxScore:    z.number({ error: () => ({ message: 'Skor maksimal wajib diisi' }) }).min(1, 'Minimal 1').max(1000, 'Maksimal 1000'),
   options:     z.array(z.object({
     id: z.string(),
-    question: z.string().min(5, 'Soal minimal 5 karakter'),
+    question: z.string(),
     options: z.array(z.object({
       id: z.string(),
-      text: z.string().min(1, 'Pilihan tidak boleh kosong'),
+      text: z.string(),
       isCorrect: z.boolean()
     }))
   })).optional(),
-}).refine(data => {
-  if (data.type === 'QUIZ') {
-    if (!data.options || data.options.length === 0) return false
-    for (const q of data.options) {
-      if (!q.options || q.options.length < 2) return false
-      if (!q.options.some(o => o.isCorrect)) return false
-    }
+}).superRefine((data, ctx) => {
+  if (data.type !== 'QUIZ') return
+
+  if (!data.options || data.options.length === 0) {
+    ctx.addIssue({
+      code: z.ZodIssueCode.custom,
+      message: 'Minimal 1 soal kuis wajib diisi',
+      path: ['options'],
+    })
+    return
   }
-  return true
-}, {
-  message: 'Setiap kuis minimal 1 soal, tiap soal minimal 2 pilihan dan 1 jawaban benar',
-  path: ['type']
+
+  data.options.forEach((q, qIdx) => {
+    if (!q.question || q.question.trim().length < 5) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Soal minimal 5 karakter',
+        path: ['options', qIdx, 'question'],
+      })
+    }
+    if (!q.options || q.options.length < 2) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Tiap soal minimal memiliki 2 pilihan',
+        path: ['options', qIdx, 'options'],
+      })
+      return
+    }
+    q.options.forEach((opt, optIdx) => {
+      if (!opt.text || !opt.text.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Pilihan tidak boleh kosong',
+          path: ['options', qIdx, 'options', optIdx, 'text'],
+        })
+      }
+    })
+    if (!q.options.some(o => o.isCorrect)) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: 'Pilih minimal 1 jawaban benar pada setiap soal',
+        path: ['options', qIdx, 'options'],
+      })
+    }
+  })
 })
 type ChallengeForm = z.infer<typeof challengeSchema>
 
@@ -110,10 +144,15 @@ function ChallengeModal({ challenge, onClose }: { challenge?: Challenge; onClose
   const { fields, append, remove, update } = useFieldArray({ control, name: 'options' })
 
   const mutation = useMutation({
-    mutationFn: (data: ChallengeForm) =>
-      isEdit
-        ? api.patch(`/challenge/${challenge!.id}`, data).then(r => r.data)
-        : api.post('/challenge', data).then(r => r.data),
+    mutationFn: (data: ChallengeForm) => {
+      const payload = {
+        ...data,
+        options: data.type === 'QUIZ' ? data.options : null,
+      }
+      return isEdit
+        ? api.patch(`/challenge/${challenge!.id}`, payload).then(r => r.data)
+        : api.post('/challenge', payload).then(r => r.data)
+    },
     onSuccess: () => {
       toast.success(isEdit ? 'Challenge diperbarui.' : 'Challenge dibuat.')
       qc.invalidateQueries({ queryKey: ['admin', 'challenges']})
@@ -181,7 +220,13 @@ return (
         </div>
 
         {/* Form */}
-        <form onSubmit={handleSubmit(d => mutation.mutate(d))} style={{ padding: '0 32px 24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
+        <form onSubmit={handleSubmit(
+          d => mutation.mutate(d),
+          errs => {
+            const firstErr = Object.values(errs).find((e: any) => e?.message) as any
+            toast.error(firstErr?.message || 'Periksa kembali kelengkapan isian challenge Anda.')
+          }
+        )} style={{ padding: '0 32px 24px', display: 'flex', flexDirection: 'column', gap: '16px' }}>
           <div>
             <label style={labelStyle}>Judul Challenge <span style={{color: 'var(--color-error)'}}>*</span></label>
             <input {...register('title')} style={inputStyleClean} placeholder="Membuat Prototype Aplikasi E-Commerce" 
@@ -273,6 +318,7 @@ return (
               onFocus={e => { e.currentTarget.style.background = '#fff'; e.currentTarget.style.borderColor = 'var(--color-primary)' }}
               onBlur={e => { e.currentTarget.style.background = '#f9fafb'; e.currentTarget.style.borderColor = 'rgba(0,0,0,0.06)' }}
             />
+            {errors.maxScore && <p style={{ color: 'var(--color-error)', fontSize: '12px', marginTop: 6, fontWeight: 500 }}>{errors.maxScore.message}</p>}
             <p style={{ fontSize: '12px', color: 'var(--color-text-tertiary)', marginTop: 8 }}>Default 100. Untuk PROJECT, skor diberikan oleh admin saat menilai submission.</p>
           </div>
           
@@ -397,13 +443,14 @@ return (
               padding: '12px 24px', borderRadius: '12px',
               border: 'none', background: 'var(--color-primary)', color: '#fff',
               fontSize: '14px', fontWeight: 700, cursor: 'pointer',
+              display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: 8,
               opacity: mutation.isPending ? 0.7 : 1, transition: 'all 0.2s',
               boxShadow: '0 4px 12px rgba(0,0,0,0.1)'
             }}
             onMouseEnter={e => e.currentTarget.style.transform = 'translateY(-1px)'}
             onMouseLeave={e => e.currentTarget.style.transform = 'none'}
             >
-              {mutation.isPending ? 'Menyimpan...' : isEdit ? 'Simpan Perubahan' : 'Buat Challenge'}
+              {mutation.isPending ? <><MorphingInfinity className="size-4 text-current" /> Menyimpan...</> : isEdit ? 'Simpan Perubahan' : 'Buat Challenge'}
             </button>
           </div>
         </form>
