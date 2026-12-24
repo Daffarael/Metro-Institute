@@ -244,7 +244,7 @@ return (
                 onChange={val => f('type', val as any)}
                 options={[
                   { value: 'VIDEO', label: 'Video Pembelajaran' },
-                  { value: 'MATERIAL', label: 'Materi Teks / PDF' },
+                  { value: 'MATERIAL', label: 'Materi Teks' },
                   { value: 'QUIZ', label: 'Kuis' }
                 ]}
                 placeholder="Pilih tipe konten"

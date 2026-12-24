@@ -251,7 +251,7 @@ function AddSessionModal({ bootcampId, chapterId, editSession, onClose }: any) {
                 placeholder="Pilih Jenis Materi"
                 options={[
                   { value: 'LIVE', label: 'LIVE - Sesi Tatap Muka Google Meet' },
-                  { value: 'MATERIAL', label: 'MATERIAL - Modul Bacaan Teori / PDF' },
+                  { value: 'MATERIAL', label: 'MATERIAL - Modul Bacaan Teori' },
                   { value: 'QUIZ', label: 'QUIZ - Kuis' },
                   { value: 'VIDEO', label: 'VIDEO - Rekaman / Video Pendukung' },
                 ]}
