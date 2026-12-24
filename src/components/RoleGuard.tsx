@@ -3,6 +3,7 @@
 import { useEffect, useState } from 'react'
 import { useRouter } from 'next/navigation'
 import { useAuthStore, Role } from '@/stores/auth.store'
+import { LoadingScreen } from '@/components/ui/morphing-infinity'
 
 interface RoleGuardProps {
   children: React.ReactNode
@@ -35,13 +36,7 @@ export default function RoleGuard({ children, allowedRoles, fallbackRoute }: Rol
   if (!isMounted) return null // Prevent hydration mismatch
 
   if (!isAuthenticated || (user && !allowedRoles.includes(user.role))) {
-    return (
-      <div style={{ height: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-        <p style={{ color: 'var(--color-text-secondary)', fontSize: 'var(--text-sm)' }}>
-          Memverifikasi akses...
-        </p>
-      </div>
-    )
+    return <LoadingScreen label="Memverifikasi akses..." />
   }
 
   return <>{children}</>

@@ -10,6 +10,7 @@ import CleanCombobox from '@/components/admin/CleanCombobox'
 import { toast } from 'sonner'
 import { Save, Upload, Type, X, Eye, Minus, Plus, Award } from 'lucide-react'
 import { Dialog, DialogContent } from '@/components/ui/dialog'
+import { LoadingScreen, MorphingInfinity } from '@/components/ui/morphing-infinity'
 
 interface DragItem {
   id: string
@@ -47,7 +48,7 @@ export default function CertificateTemplateEditor() {
   const [isPreviewOpen, setIsPreviewOpen] = useState(false)
   
   const containerRef = useRef<HTMLDivElement>(null)
-  const dragStartRef = useRef<{ id: string, width: number, x: number, fontSize: number } | null>(null)
+  const [resizingId, setResizingId] = useState<string | null>(null)
 
   const { data: response, isLoading } = useQuery({
     queryKey: ['admin', 'certificate-templates', id],
@@ -132,14 +133,84 @@ export default function CertificateTemplateEditor() {
     }))
   }
 
-  const [isUploading, setIsUploading] = useState(false)
+  const [uploadingTarget, setUploadingTarget] = useState<'background' | 'signature' | null>(null)
+  const isUploading = uploadingTarget !== null
+
+  const handleResizePointerDown = (
+    e: React.PointerEvent<HTMLDivElement>,
+    item: DragItem,
+    handle: { key: string; multX: number; multY: number; isWidthHandle?: boolean }
+  ) => {
+    e.stopPropagation()
+    e.preventDefault()
+
+    const startClientX = e.clientX
+    const startClientY = e.clientY
+    const startWidth = item.width || (item.type === 'image' ? 150 : 200)
+    const startX = item.x
+    const startY = item.y
+    const startFontSize = item.fontSize
+
+    const imgEl = e.currentTarget.parentElement?.querySelector('img') as HTMLImageElement | null
+    const aspectRatio =
+      imgEl && imgEl.naturalWidth > 0
+        ? imgEl.naturalHeight / imgEl.naturalWidth
+        : 1
+
+    const canvasRect = containerRef.current?.getBoundingClientRect()
+    const scale = canvasRect && canvasRect.width > 0 ? canvasRect.width / 800 : 1
+
+    setResizingId(item.id)
+
+    const onPointerMove = (ev: PointerEvent) => {
+      const dx = (ev.clientX - startClientX) / scale
+      const dy = (ev.clientY - startClientY) / scale
+
+      if (item.type === 'image' || handle.isWidthHandle) {
+        const multY = handle.multY
+        const dominantDelta =
+          item.type === 'image' && multY !== 0 && Math.abs(dy) > Math.abs(dx)
+            ? (dy * multY) / aspectRatio
+            : dx * handle.multX
+
+        const nextWidth = Math.round(Math.max(40, Math.min(800, startWidth + dominantDelta)))
+        const actualDeltaW = nextWidth - startWidth
+        const actualDeltaH = item.type === 'image' && multY !== 0 ? actualDeltaW * aspectRatio : 0
+
+        updateItem(item.id, {
+          width: nextWidth,
+          x: Math.round(startX + (actualDeltaW * handle.multX) / 2),
+          ...(multY !== 0 && item.type === 'image'
+            ? { y: Math.round(startY + (actualDeltaH * multY) / 2) }
+            : {}),
+        })
+      } else {
+        const delta = Math.abs(dx) >= Math.abs(dy) ? dx * handle.multX : dy * handle.multY
+        const nextFontSize = Math.round(Math.max(8, Math.min(120, startFontSize + delta * 0.45)))
+        updateItem(item.id, {
+          fontSize: nextFontSize,
+        })
+      }
+    }
+
+    const onPointerUp = () => {
+      setResizingId(null)
+      window.removeEventListener('pointermove', onPointerMove)
+      window.removeEventListener('pointerup', onPointerUp)
+      window.removeEventListener('pointercancel', onPointerUp)
+    }
+
+    window.addEventListener('pointermove', onPointerMove)
+    window.addEventListener('pointerup', onPointerUp)
+    window.addEventListener('pointercancel', onPointerUp)
+  }
 
   const handleUpload = async (file: File, uploadType: 'background' | 'signature' = 'background') => {
     if (!file.type.startsWith('image/')) {
       return toast.error('Harap unggah file gambar (PNG/JPG)')
     }
     const toastId = toast.loading('Mengunggah gambar...')
-    setIsUploading(true)
+    setUploadingTarget(uploadType)
     try {
       const formData = new FormData()
       formData.append('file', file)
@@ -169,7 +240,7 @@ export default function CertificateTemplateEditor() {
     } catch (error) {
       toast.error('Gagal mengunggah gambar', { id: toastId })
     } finally {
-      setIsUploading(false)
+      setUploadingTarget(null)
     }
   }
 
@@ -244,7 +315,7 @@ export default function CertificateTemplateEditor() {
               disabled={saveMutation.isPending}
               style={{ padding: '10px 20px', borderRadius: '100px', background: 'var(--color-primary)', color: '#fff', border: 'none', fontWeight: 600, cursor: 'pointer', display: 'flex', alignItems: 'center', gap: 8, fontSize: '13px', boxShadow: '0 4px 12px rgba(1, 133, 86, 0.2)', transition: 'all 0.2s' }}
             >
-              <Save size={16} /> {saveMutation.isPending ? 'Menyimpan...' : 'Simpan Template'}
+              {saveMutation.isPending ? <MorphingInfinity className="size-4 text-current" /> : <Save size={16} />} {saveMutation.isPending ? 'Menyimpan...' : 'Simpan Template'}
             </button>
           </div>
         }
@@ -297,8 +368,8 @@ export default function CertificateTemplateEditor() {
                     </button>
                   )}
                 </div>
-                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 16px', borderRadius: '8px', background: '#f1f5f9', border: '1px solid rgba(0,0,0,0.1)', cursor: 'pointer', color: '#475569' }} title="Unggah Gambar">
-                  <Upload size={16} />
+                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', padding: '0 16px', borderRadius: '8px', background: '#f1f5f9', border: '1px solid rgba(0,0,0,0.1)', cursor: isUploading ? 'not-allowed' : 'pointer', color: '#475569' }} title="Unggah Gambar">
+                  {uploadingTarget === 'background' ? <MorphingInfinity className="size-4" /> : <Upload size={16} />}
                   <input type="file" accept="image/png, image/jpeg" style={{ display: 'none' }} onChange={e => e.target.files && handleUpload(e.target.files[0])} disabled={isUploading} />
                 </label>
               </div>
@@ -308,8 +379,8 @@ export default function CertificateTemplateEditor() {
             <div style={{ paddingTop: '16px', borderTop: '1px solid var(--color-border-subtle)' }}>
               <label style={{ display: 'block', fontSize: '12px', fontWeight: 600, color: 'var(--color-text-secondary)', marginBottom: 8, letterSpacing: '0.02em' }}>ELEMEN TAMBAHAN</label>
               <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
-                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '10px 16px', borderRadius: '8px', background: '#f8fafc', border: '1px dashed #cbd5e1', cursor: 'pointer', color: '#475569', fontSize: '13px', fontWeight: 600, transition: 'all 0.2s' }} onMouseEnter={e => e.currentTarget.style.borderColor = 'var(--color-primary)'} onMouseLeave={e => e.currentTarget.style.borderColor = '#cbd5e1'}>
-                  <Upload size={16} /> Tambah Gambar Tanda Tangan
+                <label style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: 8, padding: '10px 16px', borderRadius: '8px', background: '#f8fafc', border: '1px dashed #cbd5e1', cursor: isUploading ? 'not-allowed' : 'pointer', color: '#475569', fontSize: '13px', fontWeight: 600, transition: 'all 0.2s' }} onMouseEnter={e => { if (!isUploading) e.currentTarget.style.borderColor = 'var(--color-primary)' }} onMouseLeave={e => e.currentTarget.style.borderColor = '#cbd5e1'}>
+                  {uploadingTarget === 'signature' ? <><MorphingInfinity className="size-4" /> Mengunggah...</> : <><Upload size={16} /> Tambah Gambar Tanda Tangan</>}
                   <input type="file" accept="image/png, image/jpeg" style={{ display: 'none' }} onChange={e => e.target.files && handleUpload(e.target.files[0], 'signature')} disabled={isUploading} />
                 </label>
                 <button 
@@ -501,36 +572,48 @@ export default function CertificateTemplateEditor() {
             >
               {!bgImage ? (
                 <label 
-                  style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', textAlign: 'center', cursor: 'pointer', transition: 'all 0.2s', background: isUploading ? 'rgba(255,255,255,0.8)' : 'transparent' }}
+                  style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', color: '#94a3b8', textAlign: 'center', cursor: isUploading ? 'wait' : 'pointer', transition: 'all 0.2s', background: isUploading ? 'rgba(255,255,255,0.85)' : 'transparent' }}
                   onDragOver={(e) => { e.preventDefault(); e.currentTarget.style.background = '#f1f5f9' }}
-                  onDragLeave={(e) => { e.preventDefault(); e.currentTarget.style.background = 'transparent' }}
+                  onDragLeave={(e) => { e.currentTarget.style.background = 'transparent' }}
                   onDrop={(e) => {
                     e.preventDefault();
                     e.currentTarget.style.background = 'transparent'
-                    if (e.dataTransfer.files && e.dataTransfer.files[0]) {
+                    if (!isUploading && e.dataTransfer.files && e.dataTransfer.files[0]) {
                       handleUpload(e.dataTransfer.files[0])
                     }
                   }}
                 >
                   <input type="file" accept="image/png, image/jpeg" style={{ display: 'none' }} onChange={e => e.target.files && handleUpload(e.target.files[0])} disabled={isUploading} />
-                  <Upload size={40} style={{ margin: '0 auto 16px', opacity: 0.5, color: isUploading ? 'var(--color-primary)' : 'inherit' }} />
-                  <div style={{ fontSize: '15px', fontWeight: 600, color: isUploading ? 'var(--color-primary)' : '#64748b' }}>
-                    {isUploading ? 'Sedang Mengunggah...' : 'Tarik & Lepas Gambar ke Sini'}
-                  </div>
-                  {!isUploading && <div style={{ fontSize: '13px', marginTop: 8 }}>atau klik untuk mencari dari perangkat (Disarankan: 800x600 px)</div>}
+                  {isUploading ? (
+                    <LoadingScreen fullScreen={false} className="min-h-0 h-full" label="Sedang Mengunggah..." />
+                  ) : (
+                    <>
+                      <Upload size={40} style={{ margin: '0 auto 16px', opacity: 0.5 }} />
+                      <div style={{ fontSize: '15px', fontWeight: 600, color: '#64748b' }}>
+                        Tarik & Lepas Gambar ke Sini
+                      </div>
+                      <div style={{ fontSize: '13px', marginTop: 8 }}>atau klik untuk mencari dari perangkat (Disarankan: 800x600 px)</div>
+                    </>
+                  )}
                 </label>
               ) : (
                 <>
+                  {isUploading && (
+                    <div style={{ position: 'absolute', inset: 0, zIndex: 30, background: 'rgba(255,255,255,0.82)', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+                      <LoadingScreen fullScreen={false} className="min-h-0" label="Sedang Mengunggah..." />
+                    </div>
+                  )}
                   {guides.v !== null && <div style={{ position: 'absolute', left: guides.v, top: 0, bottom: 0, width: 1, borderLeft: '1px dashed #e11d48', zIndex: 0 }} />}
                   {guides.h !== null && <div style={{ position: 'absolute', top: guides.h, left: 0, right: 0, height: 1, borderTop: '1px dashed #e11d48', zIndex: 0 }} />}
                   
                   {items.map(item => (
                     <motion.div
                       key={item.id}
-                      drag
+                      drag={resizingId !== item.id}
                       dragMomentum={false}
+                      transition={{ duration: 0 }}
                       animate={{ x: item.x, y: item.y }}
-                      initial={{ x: item.x, y: item.y }}
+                      initial={false}
                       onDrag={(e, info) => {
                         const currentX = Math.round(item.x + info.offset.x)
                         const currentY = Math.round(item.y + info.offset.y)
@@ -591,6 +674,7 @@ export default function CertificateTemplateEditor() {
                       color: item.color,
                       fontWeight: 700,
                       padding: '8px 12px',
+                      boxSizing: 'content-box',
                       border: selectedItem === item.id ? '2px dashed var(--color-primary)' : '2px dashed transparent',
                       background: selectedItem === item.id ? 'rgba(255,255,255,0.4)' : 'transparent',
                       borderRadius: '8px',
@@ -601,7 +685,7 @@ export default function CertificateTemplateEditor() {
                       userSelect: 'none',
                       textShadow: selectedItem === item.id ? 'none' : '0 2px 4px rgba(0,0,0,0.1)',
                       backdropFilter: selectedItem === item.id ? 'blur(2px)' : 'none',
-                      transition: 'border 0.2s, background 0.2s'
+                      transition: 'border-color 0.2s, background-color 0.2s'
                     }}>
                       {item.type === 'image' && item.src ? (
                         <img 
@@ -622,39 +706,16 @@ export default function CertificateTemplateEditor() {
                       )}
 
                       {selectedItem === item.id && [
-                        { key: 'tl', style: { top: -6, left: -6, cursor: 'nwse-resize' }, multX: -1 },
-                        { key: 'tr', style: { top: -6, right: -6, cursor: 'nesw-resize' }, multX: 1 },
-                        { key: 'bl', style: { bottom: -6, left: -6, cursor: 'nesw-resize' }, multX: -1 },
-                        { key: 'br', style: { bottom: -6, right: -6, cursor: 'nwse-resize' }, multX: 1 },
-                        { key: 'ml', style: { top: '50%', left: -6, marginTop: -10, cursor: 'ew-resize', height: 20, borderRadius: 4 }, multX: -1, isWidthHandle: true },
-                        { key: 'mr', style: { top: '50%', right: -6, marginTop: -10, cursor: 'ew-resize', height: 20, borderRadius: 4 }, multX: 1, isWidthHandle: true },
+                        { key: 'tl', style: { top: -7, left: -7, cursor: 'nwse-resize' }, multX: -1, multY: -1 },
+                        { key: 'tr', style: { top: -7, right: -7, cursor: 'nesw-resize' }, multX: 1, multY: -1 },
+                        { key: 'bl', style: { bottom: -7, left: -7, cursor: 'nesw-resize' }, multX: -1, multY: 1 },
+                        { key: 'br', style: { bottom: -7, right: -7, cursor: 'nwse-resize' }, multX: 1, multY: 1 },
+                        { key: 'ml', style: { top: '50%', left: -7, marginTop: -10, cursor: 'ew-resize', height: 20, borderRadius: 4 }, multX: -1, multY: 0, isWidthHandle: true },
+                        { key: 'mr', style: { top: '50%', right: -7, marginTop: -10, cursor: 'ew-resize', height: 20, borderRadius: 4 }, multX: 1, multY: 0, isWidthHandle: true },
                       ].map(handle => (
-                        <motion.div
+                        <div
                           key={handle.key}
-                          onPointerDown={(e) => e.stopPropagation()}
-                          onPanStart={() => {
-                            dragStartRef.current = {
-                              id: item.id,
-                              width: item.width || (item.type === 'image' ? 150 : 200),
-                              x: item.x,
-                              fontSize: item.fontSize
-                            }
-                          }}
-                          onPan={(e, info) => {
-                            if (!dragStartRef.current || dragStartRef.current.id !== item.id) return
-                            const offset = info.offset.x;
-                            const start = dragStartRef.current;
-                            
-                            updateItem(item.id, {
-                              ...(item.type === 'image' || handle.isWidthHandle ? {
-                                width: Math.round(Math.max(50, Math.min(800, start.width + (offset * handle.multX)))),
-                                x: start.x + offset / 2
-                              } : {
-                                fontSize: Math.round(Math.max(6, Math.min(120, start.fontSize + (offset * handle.multX * 0.5)))),
-                                x: start.x + offset / 2
-                              })
-                            })
-                          }}
+                          onPointerDown={(e) => handleResizePointerDown(e, item, handle)}
                           style={{
                             position: 'absolute',
                             width: 14,
@@ -663,6 +724,7 @@ export default function CertificateTemplateEditor() {
                             border: '2px solid #fff',
                             borderRadius: '50%',
                             zIndex: 20,
+                            touchAction: 'none',
                             ...handle.style
                           }}
                         />
