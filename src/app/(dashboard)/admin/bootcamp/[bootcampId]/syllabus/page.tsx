@@ -516,7 +516,7 @@ function AddSessionModal({ bootcampId, chapterId, editSession, onClose }: any) {
             </div>
           )}
 
-          {form.type !== 'MATERIAL' && (
+          {(form.type === 'LIVE' || form.type === 'VIDEO') && (
             <div>
               <label style={{ fontSize: 'var(--text-xs)', fontWeight: 700, color: 'var(--color-text-secondary)', display: 'block', marginBottom: 6 }}>Deskripsi Materi (Opsional)</label>
               <MarkdownTextarea value={form.description} onChange={v => f('description', v)} placeholder="Tuliskan ringkasan materi atau catatan untuk mentee di sini..." rows={3} minHeight={85} />
