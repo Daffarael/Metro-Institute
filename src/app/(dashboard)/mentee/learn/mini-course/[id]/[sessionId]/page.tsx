@@ -95,6 +95,8 @@ export default function CourseLearningPlayerPage() {
     onSuccess: (data) => {
       setIsCompleted(true)
       queryClient.invalidateQueries({ queryKey: ['learn-course'] })
+      queryClient.invalidateQueries({ queryKey: ['challenges'] })
+      queryClient.invalidateQueries({ queryKey: ['basecamp'] })
       if (data.data?.xpEarned) {
         toast.success(`+${data.data.xpEarned} XP diperoleh! 🎉`, { duration: 3000 })
       }
@@ -128,6 +130,8 @@ export default function CourseLearningPlayerPage() {
     onSuccess: () => {
       toast.success('Tugas berhasil dikumpulkan!')
       queryClient.invalidateQueries({ queryKey: ['learn-course'] })
+      queryClient.invalidateQueries({ queryKey: ['challenges'] })
+      queryClient.invalidateQueries({ queryKey: ['basecamp'] })
     },
     onError: () => toast.error('Gagal mengumpulkan tugas.'),
   })

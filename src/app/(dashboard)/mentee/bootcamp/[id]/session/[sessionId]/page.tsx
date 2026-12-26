@@ -190,6 +190,8 @@ export default function BootcampLearningPlayerPage() {
       queryClient.invalidateQueries({ queryKey: ['learn-bootcamp', bootcampId, sessionId] })
       queryClient.invalidateQueries({ queryKey: ['bootcamp-detail', bootcampId] })
       queryClient.invalidateQueries({ queryKey: ['enrolled-courses'] })
+      queryClient.invalidateQueries({ queryKey: ['challenges'] })
+      queryClient.invalidateQueries({ queryKey: ['basecamp'] })
       toast.success('Sesi berhasil diselesaikan! XP Anda telah bertambah 🎉')
     },
     onError: (err: any) => {

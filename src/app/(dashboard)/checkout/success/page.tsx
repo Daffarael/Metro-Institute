@@ -5,7 +5,7 @@ import { useSearchParams, useRouter } from 'next/navigation'
 import { CheckCircle2 } from 'lucide-react'
 import Link from 'next/link'
 import { LoadingScreen, MorphingInfinity } from '@/components/ui/morphing-infinity'
-import { useQuery } from '@tanstack/react-query'
+import { useQuery, useQueryClient } from '@tanstack/react-query'
 import api from '@/lib/axios'
 import { formatRupiah } from '@/lib/utils'
 import { ROUTES } from '@/lib/utils'
@@ -18,6 +18,7 @@ interface TxData {
 function CheckoutSuccessContent() {
   const searchParams = useSearchParams()
   const router       = useRouter()
+  const queryClient  = useQueryClient()
   const orderId      = searchParams.get('order_id')
 
   const { data: tx, isLoading } = useQuery<TxData>({
@@ -30,6 +31,14 @@ function CheckoutSuccessContent() {
       return 2000
     },
   })
+
+  useEffect(() => {
+    if (tx?.status === 'SUCCESS') {
+      queryClient.invalidateQueries({ queryKey: ['challenges'] })
+      queryClient.invalidateQueries({ queryKey: ['basecamp'] })
+      queryClient.invalidateQueries({ queryKey: ['enrolled-courses'] })
+    }
+  }, [tx?.status, queryClient])
 
   useEffect(() => {
     if (!orderId) router.replace(ROUTES.MY_COURSES)

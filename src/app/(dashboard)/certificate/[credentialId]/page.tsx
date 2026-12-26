@@ -179,11 +179,12 @@ export default function DownloadCertificatePage() {
             >
               {item.type === 'image' && item.src ? (
                 <img 
-                  src={
-                    item.transparentBg && item.src.includes('/image/upload/') && !item.src.includes('e_make_transparent')
-                      ? item.src.replace('/image/upload/', '/image/upload/e_make_transparent:20/')
-                      : item.src
-                  } 
+                  src={(() => {
+                    const raw = String(item.src)
+                    if (!raw.includes('/image/upload/')) return raw
+                    const cleaned = raw.replace(/\/image\/upload\/(?:e_make_transparent[^/]*\/)+/, '/image/upload/')
+                    return item.transparentBg ? cleaned.replace('/image/upload/', '/image/upload/e_make_transparent:30,f_png/') : cleaned
+                  })()} 
                   alt={item.label} 
                   style={{ width: item.width || 150, display: 'block', pointerEvents: 'none' }} 
                 />

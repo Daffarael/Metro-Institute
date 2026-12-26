@@ -55,6 +55,8 @@ export default function ChallengeBankPage() {
   const { data: responseData, isLoading } = useQuery<ChallengesResponse>({
     queryKey: ['challenges', { field, level }],
     queryFn: () => api.get('/challenges', { params: { field, level } }).then((r) => r.data),
+    refetchOnMount: 'always',
+    refetchOnWindowFocus: true,
   })
 
   const hasAccess = responseData?.hasAccess ?? true

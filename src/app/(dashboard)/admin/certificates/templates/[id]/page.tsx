@@ -25,6 +25,14 @@ interface DragItem {
   transparentBg?: boolean
 }
 
+function normalizeSignatureSrc(src: string, transparentBg?: boolean): string {
+  if (!src || !src.includes('/image/upload/')) return src
+  const cleaned = src.replace(/\/image\/upload\/(?:e_make_transparent[^/]*\/)+/, '/image/upload/')
+  return transparentBg
+    ? cleaned.replace('/image/upload/', '/image/upload/e_make_transparent:30,f_png/')
+    : cleaned
+}
+
 const DEFAULT_ITEMS: DragItem[] = [
   { id: 'MenteeName', type: 'text', label: 'NAMA MENTEE', x: 400, y: 300, fontSize: 32, color: '#000000' },
   { id: 'CourseName', type: 'text', label: 'JUDUL KURSUS / BOOTCAMP', x: 400, y: 360, fontSize: 24, color: '#4B5563' },
@@ -101,11 +109,7 @@ export default function CertificateTemplateEditor() {
     
     const sanitizedItems = items.map(item => {
       if (item.type === 'image' && item.src) {
-        if (item.transparentBg && item.src.includes('/image/upload/') && !item.src.includes('e_make_transparent')) {
-          return { ...item, src: item.src.replace('/image/upload/', '/image/upload/e_make_transparent:20/') }
-        } else if (!item.transparentBg && item.src.includes('e_make_transparent:20/')) {
-          return { ...item, src: item.src.replace('e_make_transparent:20/', '') }
-        }
+        return { ...item, src: normalizeSignatureSrc(item.src, item.transparentBg) }
       }
       return item
     })
@@ -121,11 +125,7 @@ export default function CertificateTemplateEditor() {
         const calculatedUpdates = typeof updates === 'function' ? updates(item) : updates;
         const updated = { ...item, ...calculatedUpdates };
         if (updated.type === 'image' && updated.src) {
-          if (updated.transparentBg && updated.src.includes('/image/upload/') && !updated.src.includes('e_make_transparent')) {
-            updated.src = updated.src.replace('/image/upload/', '/image/upload/e_make_transparent:20/');
-          } else if (!updated.transparentBg && updated.src.includes('e_make_transparent:20/')) {
-            updated.src = updated.src.replace('e_make_transparent:20/', '');
-          }
+          updated.src = normalizeSignatureSrc(updated.src, updated.transparentBg)
         }
         return updated;
       }
@@ -689,11 +689,7 @@ export default function CertificateTemplateEditor() {
                     }}>
                       {item.type === 'image' && item.src ? (
                         <img 
-                          src={
-                            item.transparentBg && item.src.includes('/image/upload/') && !item.src.includes('e_make_transparent')
-                              ? item.src.replace('/image/upload/', '/image/upload/e_make_transparent:20/')
-                              : item.src
-                          } 
+                          src={normalizeSignatureSrc(item.src, item.transparentBg)} 
                           alt={item.label} 
                           style={{ 
                             width: item.width || 150, 
@@ -802,11 +798,7 @@ export default function CertificateTemplateEditor() {
                   >
                     {item.type === 'image' && item.src ? (
                       <img
-                        src={
-                          item.transparentBg && item.src.includes('/image/upload/') && !item.src.includes('e_make_transparent')
-                            ? item.src.replace('/image/upload/', '/image/upload/e_make_transparent:20/')
-                            : item.src
-                        }
+                        src={normalizeSignatureSrc(item.src, item.transparentBg)}
                         alt={item.label}
                         style={{ width: item.width || 150, display: 'block', pointerEvents: 'none' }}
                       />
