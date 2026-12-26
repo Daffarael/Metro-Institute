@@ -2,12 +2,12 @@
 
 import { useQuery, useMutation } from '@tanstack/react-query'
 import { useRouter } from 'next/navigation'
-import { motion } from 'motion/react'
 import { toast } from 'sonner'
 import api from '@/lib/axios'
 import { useAuthStore, Field } from '@/stores/auth.store'
 import { ROUTES, FIELD_LABELS } from '@/lib/utils'
 import { LoadingScreen } from '@/components/ui/morphing-infinity'
+import { PopButton } from '@/components/ui/PopButton'
 
 interface SkillResult {
   scores: Record<string, number>
@@ -70,10 +70,10 @@ export default function SkillTestResultPage() {
         {/* Top Recommendation (Typography-first) */}
         {!result.tiedFields ? (
           <div style={{ textAlign: 'center', marginBottom: 48 }}>
-            <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#888', marginBottom: 12 }}>
-              Hasil Analisis
+            <p style={{ fontSize: 14, fontWeight: 500, color: '#666', marginBottom: 10 }}>
+              Kamu memiliki bakat di bidang
             </p>
-            <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.04em', color: '#111', lineHeight: 1.1, margin: '0 0 16px 0' }}>
+            <h1 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.04em', color: '#111', lineHeight: 1.1, margin: '0 0 16px 0' }}>
               {FIELD_LABELS[result.topField]}
             </h1>
             <p style={{ fontSize: 15, color: '#555', lineHeight: 1.6, margin: '0 auto', maxWidth: 380 }}>
@@ -85,7 +85,7 @@ export default function SkillTestResultPage() {
             <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: '0.05em', textTransform: 'uppercase', color: '#888', marginBottom: 12 }}>
               Hasil Analisis
             </p>
-            <h1 style={{ fontSize: 32, fontWeight: 700, letterSpacing: '-0.04em', color: '#111', lineHeight: 1.1, margin: '0 0 16px 0' }}>
+            <h1 style={{ fontSize: 32, fontWeight: 800, letterSpacing: '-0.04em', color: '#111', lineHeight: 1.1, margin: '0 0 16px 0' }}>
               Potensimu Seimbang
             </h1>
             <p style={{ fontSize: 15, color: '#555', lineHeight: 1.6, margin: '0 auto', maxWidth: 380 }}>
@@ -96,22 +96,16 @@ export default function SkillTestResultPage() {
 
         {/* Main Action */}
         <div style={{ marginBottom: 48 }}>
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+          <PopButton
+            type="button"
+            color="green"
+            size="default"
             onClick={() => selectFieldMutation.mutate(result.topField)}
             disabled={selectFieldMutation.isPending}
-            style={{
-              width: '100%', height: 50,
-              background: 'var(--color-primary)', color: '#fff',
-              border: 'none', borderRadius: 12,
-              fontSize: 15, fontWeight: 600, cursor: 'pointer',
-              letterSpacing: '-0.01em',
-              opacity: selectFieldMutation.isPending ? 0.6 : 1,
-            }}
+            className="w-full h-12 font-extrabold text-base shadow-sm"
           >
             {selectFieldMutation.isPending ? 'Menyimpan...' : 'Eksplorasi Sekarang'}
-          </motion.button>
+          </PopButton>
           <p style={{ textAlign: 'center', fontSize: 13, color: '#888', marginTop: 16 }}>
             +{result.xpEarned} XP diperoleh dari test ini
           </p>

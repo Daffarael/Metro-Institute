@@ -9,6 +9,7 @@ import api from '@/lib/axios'
 import { useAuthStore } from '@/stores/auth.store'
 import { ROUTES } from '@/lib/utils'
 import { LoadingScreen } from '@/components/ui/morphing-infinity'
+import { PopButton } from '@/components/ui/PopButton'
 
 interface Question {
   id: string
@@ -193,19 +194,15 @@ export default function SkillTestPage() {
             </p>
           </div>
 
-          <motion.button
-            whileHover={{ scale: 1.02 }}
-            whileTap={{ scale: 0.98 }}
+          <PopButton
+            type="button"
+            color="green"
+            size="default"
             onClick={() => setShowIntro(false)}
-            style={{
-              width: '100%', height: 50, background: 'var(--color-primary)',
-              color: '#ffffff', border: 'none', borderRadius: 14,
-              fontSize: 15, fontWeight: 700, cursor: 'pointer',
-              letterSpacing: '-0.01em',
-            }}
+            className="w-full h-12 font-extrabold text-base shadow-sm"
           >
             Mulai Test
-          </motion.button>
+          </PopButton>
         </div>
       </div>
     )
